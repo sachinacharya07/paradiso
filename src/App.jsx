@@ -13,10 +13,19 @@ import { SEC, NAME, VALID_SECTIONS, NOW_ICONS, md } from './constants';
 import { useTheme } from './hooks/useTheme';
 import { useDesktopTheme } from './hooks/useDesktopTheme';
 import { useToast } from './components/Toast';
-import { playBeep, playCassetteClick } from './utils/sound';
+import {
+  playBeep,
+  playCassetteClick,
+  playHoverTick,
+  playWindowOpen,
+  playWindowClose,
+  toggleRainAudio,
+  stopRainAudio,
+} from './utils/sound';
 
 import ThemeToggle from './components/ThemeToggle';
 import DesktopContextMenu from './components/DesktopContextMenu';
+import AmbientMotion from './components/AmbientMotion';
 import PostList from './components/PostList';
 import Admin from './components/Admin';
 import Guestbook from './components/Guestbook';
@@ -30,6 +39,7 @@ export default function App() {
   const [cnt, setCnt] = useState(null);
   const [rnd, setRnd] = useState(null);
   const [play, setPlay] = useState(false);
+  const [rainOn, setRainOn] = useState(false);
   const [showBackToTop, setShowBackToTop] = useState(false);
   const [rawEntryMeta, setRawEntryMeta] = useState([]);
   const [showSpecs, setShowSpecs] = useState(false);
@@ -76,6 +86,11 @@ export default function App() {
         location.hash = '';
         setSec('');
         return;
+      }
+      if (hash) {
+        playWindowOpen();
+      } else {
+        playWindowClose();
       }
       setSec(hash);
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -265,8 +280,28 @@ export default function App() {
           ? 'Admin'
           : NAME[validSec];
 
+  const handleToggleRain = () => {
+    if (muted) {
+      toast('Enable SFX first to hear ambient rain', 'info');
+      return;
+    }
+    const active = toggleRainAudio();
+    setRainOn(active);
+  };
+
+  const handleToggleSound = () => {
+    if (!muted) {
+      stopRainAudio();
+      setRainOn(false);
+    }
+    toggleSound();
+  };
+
   return (
     <>
+      {/* Ambient Homepage Motion Canvas */}
+      <AmbientMotion wallpaper={wallpaper} active={!validSec} />
+
       {/* Desktop Right-Click Context Menu */}
       <DesktopContextMenu
         wallpaper={wallpaper}
@@ -274,18 +309,23 @@ export default function App() {
         crtMode={crtMode}
         cycleCrt={cycleCrt}
         muted={muted}
-        toggleSound={toggleSound}
+        toggleSound={handleToggleSound}
         onOpenSpecs={() => setShowSpecs(true)}
       />
 
       <main
         className="desk"
-        onClick={(e) => e.target.closest('button,a,.ico') && playBeep()}
+        onClick={(e) => {
+          const target = e.target.closest('button,a,.ico');
+          if (target && !target.closest('.ico')) {
+            playBeep();
+          }
+        }}
       >
         {/* ===== HOMEPAGE ===== */}
         {!validSec && (
           <div className="home-view fade-in">
-            <h1 className="glitch" data-t={SITE}>
+            <h1 className="hero-title glitch" data-t={SITE}>
               {SITE}
             </h1>
             <p className="by">by Sachin · 2026</p>
@@ -295,10 +335,18 @@ export default function App() {
 
             {/* Desktop icons grid */}
             <nav className="icons" aria-label="Sections">
-              {SEC.map(([k, n, icon]) => (
-                <a className="ico" key={k} href={'#' + k} aria-label={n}>
+              {SEC.map(([k, n, icon], i) => (
+                <a
+                  className="ico ico-stagger"
+                  key={k}
+                  href={'#' + k}
+                  aria-label={n}
+                  style={{ '--ico-i': i }}
+                  onPointerEnter={playHoverTick}
+                  onFocus={playHoverTick}
+                >
                   <span>
-                    <SectionIcon type={k} fallback={icon} size={28} />
+                    <SectionIcon type={k} fallback={icon} size={26} />
                   </span>
                   <span className="ico-label">
                     {n}
@@ -310,20 +358,37 @@ export default function App() {
                   </span>
                 </a>
               ))}
-              <a className="ico" href="#archive" aria-label="Archive">
+              <a
+                className="ico ico-stagger"
+                href="#archive"
+                aria-label="Archive"
+                style={{ '--ico-i': SEC.length }}
+                onPointerEnter={playHoverTick}
+                onFocus={playHoverTick}
+              >
                 <span>☰</span>
                 <span className="ico-label">Archive</span>
               </a>
-              <a className="ico" href="#guest" aria-label="Guestbook">
+              <a
+                className="ico ico-stagger"
+                href="#guest"
+                aria-label="Guestbook"
+                style={{ '--ico-i': SEC.length + 1 }}
+                onPointerEnter={playHoverTick}
+                onFocus={playHoverTick}
+              >
                 <span>✍</span>
                 <span className="ico-label">Guestbook</span>
               </a>
               <a
-                className="ico"
+                className="ico ico-stagger"
                 href="#"
                 role="button"
                 onClick={random}
+                onPointerEnter={playHoverTick}
+                onFocus={playHoverTick}
                 aria-label="Random fact about Sachin"
+                style={{ '--ico-i': SEC.length + 2 }}
               >
                 <span>?</span>
                 <span className="ico-label">Random Me</span>
@@ -481,11 +546,20 @@ export default function App() {
         {/* Sound Toggle Button */}
         <button
           className="taskbar-tool-btn"
-          onClick={toggleSound}
+          onClick={handleToggleSound}
           title={muted ? 'Sound Muted (Click to enable)' : 'Sound Enabled (Click to mute)'}
           aria-label={muted ? 'Enable sound' : 'Mute sound'}
         >
           {muted ? 'SFX: OFF' : 'SFX: ON'}
+        </button>
+
+        {/* Ambient Rain Audio Toggle */}
+        <button
+          className={`taskbar-tool-btn ${rainOn ? 'rain-active' : ''}`}
+          onClick={handleToggleRain}
+          title="Toggle atmospheric midnight rain audio"
+        >
+          {rainOn ? 'RAIN: ON' : 'RAIN: OFF'}
         </button>
 
         {/* Mood / Wallpaper Preset Cycler */}
