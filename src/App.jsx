@@ -19,6 +19,11 @@ import {
   playHoverTick,
   playWindowOpen,
   playWindowClose,
+  playCardShuffle,
+  playScrollTick,
+  playThemeShift,
+  playCrtSwitch,
+  playWhooshUp,
   toggleRainAudio,
   stopRainAudio,
 } from './utils/sound';
@@ -40,14 +45,22 @@ export default function App() {
   const [rnd, setRnd] = useState(null);
   const [play, setPlay] = useState(false);
   const [rainOn, setRainOn] = useState(false);
+  const [vfxOn, setVfxOn] = useState(() => {
+    try {
+      return localStorage.getItem('paradiso-vfx') !== 'false';
+    } catch {
+      return true;
+    }
+  });
   const [showBackToTop, setShowBackToTop] = useState(false);
   const [rawEntryMeta, setRawEntryMeta] = useState([]);
   const [showSpecs, setShowSpecs] = useState(false);
   const [liveTrack, setLiveTrack] = useState(null);
 
   const au = useRef(null);
+  const homeStageRef = useRef(null);
   const toast = useToast();
-  const [theme, toggleTheme] = useTheme();
+  const [theme] = useTheme();
 
   // Desktop wallpaper, CRT, and sound controls
   const {
@@ -59,6 +72,19 @@ export default function App() {
     muted,
     toggleSound,
   } = useDesktopTheme();
+
+  const isLightWorld = wallpaper === 'risograph' || wallpaper === 'super8';
+  const effectiveTheme = isLightWorld ? 'light' : 'dark';
+
+  // Keep [data-theme] polarity synchronized with active creative world
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', effectiveTheme);
+  }, [effectiveTheme]);
+
+  const handleToggleTheme = () => {
+    playThemeShift();
+    setWallpaper(isLightWorld ? 'chungking' : 'risograph');
+  };
 
   // Validate section — redirect unknown hashes to home
   const validSec = sec && VALID_SECTIONS.has(sec) ? sec : '';
@@ -210,10 +236,16 @@ export default function App() {
     return () => window.removeEventListener('keydown', handler);
   }, [rnd, showSpecs]);
 
-  // Back to top button visibility
+  // Back to top button visibility + delicate wheel/scroll detent SFX
   useEffect(() => {
+    let lastScrollY = window.scrollY;
     const handleScroll = () => {
-      setShowBackToTop(window.scrollY > 300);
+      const y = window.scrollY;
+      setShowBackToTop(y > 300);
+      if (Math.abs(y - lastScrollY) > 48) {
+        lastScrollY = y;
+        playScrollTick();
+      }
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
@@ -223,7 +255,7 @@ export default function App() {
   const random = useCallback(
     async (e) => {
       if (e) e.preventDefault();
-      playBeep();
+      playCardShuffle();
       try {
         const snap = await getDocs(collection(db, 'entries'));
         const all = snap.docs
@@ -268,6 +300,7 @@ export default function App() {
   };
 
   const scrollToTop = () => {
+    playWhooshUp();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -297,10 +330,40 @@ export default function App() {
     toggleSound();
   };
 
+  const handleToggleVfx = () => {
+    playCrtSwitch();
+    setVfxOn((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem('paradiso-vfx', next ? 'true' : 'false');
+      } catch {
+        // ignore
+      }
+      return next;
+    });
+  };
+
+  // Subtle 3D camera parallax tilt on homepage stage
+  const handleStageMouseMove = (e) => {
+    if (!vfxOn || !homeStageRef.current) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const x = e.clientX / Math.max(1, window.innerWidth) - 0.5;
+    const y = e.clientY / Math.max(1, window.innerHeight) - 0.5;
+    homeStageRef.current.style.setProperty('--tilt-x', `${(-y * 3.2).toFixed(2)}deg`);
+    homeStageRef.current.style.setProperty('--tilt-y', `${(x * 3.6).toFixed(2)}deg`);
+  };
+
+  const resetStageTilt = () => {
+    if (homeStageRef.current) {
+      homeStageRef.current.style.setProperty('--tilt-x', '0deg');
+      homeStageRef.current.style.setProperty('--tilt-y', '0deg');
+    }
+  };
+
   return (
     <>
-      {/* Ambient Homepage Motion Canvas */}
-      <AmbientMotion wallpaper={wallpaper} active={!validSec} />
+      {/* Real-Time Moving CGI & Volumetric VFX Engine */}
+      <AmbientMotion wallpaper={wallpaper} active={!validSec && vfxOn} />
 
       {/* Desktop Right-Click Context Menu */}
       <DesktopContextMenu
@@ -317,15 +380,24 @@ export default function App() {
         className="desk"
         onClick={(e) => {
           const target = e.target.closest('button,a,.ico');
-          if (target && !target.closest('.ico')) {
+          if (target && !target.closest('.ico') && !target.closest('[data-custom-sfx="true"]')) {
             playBeep();
           }
         }}
       >
         {/* ===== HOMEPAGE ===== */}
         {!validSec && (
-          <div className="home-view fade-in">
-            <h1 className="hero-title glitch" data-t={SITE}>
+          <div
+            ref={homeStageRef}
+            className="home-view home-vfx-stage fade-in"
+            onPointerMove={handleStageMouseMove}
+            onPointerLeave={resetStageTilt}
+          >
+            <h1
+              className="hero-title glitch"
+              data-t={SITE}
+              onPointerEnter={playHoverTick}
+            >
               {SITE}
             </h1>
             <p className="by">by Sachin · 2026</p>
@@ -401,7 +473,12 @@ export default function App() {
                 <span>now.txt</span>
                 {liveTrack && <span className="now-live-tag">LIVE SYNC 🎵</span>}
               </div>
-              <div className="body">
+              <div
+              className="body"
+              onScroll={(e) => {
+                if (e.currentTarget.scrollTop > 0) playScrollTick();
+              }}
+            >
                 {/* Real-time Spotify / Last.fm Track */}
                 {liveTrack ? (
                   <p className="now-live-track">
@@ -452,11 +529,21 @@ export default function App() {
           <section className="win section-window slide-in">
             <div className="bar">
               <span>{windowTitle}</span>
-              <a href="#" title="Close (Esc)" aria-label="Close window">
+              <a
+                href="#"
+                data-custom-sfx="true"
+                title="Close (Esc)"
+                aria-label="Close window"
+              >
                 ✕
               </a>
             </div>
-            <div className="body">
+            <div
+              className="body"
+              onScroll={(e) => {
+                if (e.currentTarget.scrollTop > 0) playScrollTick();
+              }}
+            >
               {validSec === 'guest' ? (
                 <Guestbook admin={admin} />
               ) : validSec === 'admin' ? (
@@ -485,7 +572,12 @@ export default function App() {
                   ✕
                 </a>
               </div>
-              <div className="body">
+              <div
+              className="body"
+              onScroll={(e) => {
+                if (e.currentTarget.scrollTop > 0) playScrollTick();
+              }}
+            >
                 <h3>{rnd.title}</h3>
                 {rnd.image && (
                   <img src={rnd.image} alt={rnd.title || 'Fact attachment'} />
@@ -541,7 +633,7 @@ export default function App() {
       {/* ===== TASKBAR ===== */}
       <footer className="task">
         <a href="#" aria-label="Home">▶ {SITE}</a>
-        <ThemeToggle theme={theme} toggleTheme={toggleTheme} />
+        <ThemeToggle theme={effectiveTheme || theme} toggleTheme={handleToggleTheme} />
 
         {/* Sound Toggle Button */}
         <button
@@ -562,22 +654,43 @@ export default function App() {
           {rainOn ? 'RAIN: ON' : 'RAIN: OFF'}
         </button>
 
-        {/* Mood / Wallpaper Preset Cycler */}
+        {/* Creative Theme Cycler */}
         <button
           className="taskbar-tool-btn mood-btn"
-          onClick={cycleWallpaper}
-          title={`Mood Wallpaper: ${wallpaper.toUpperCase()} (Click to cycle or right-click desktop)`}
+          data-custom-sfx="true"
+          onClick={() => {
+            playThemeShift();
+            cycleWallpaper();
+          }}
+          onPointerEnter={playHoverTick}
+          title={`Active Theme: ${wallpaper.toUpperCase()} (Click to switch visual worlds)`}
         >
-          MOOD: {wallpaper.toUpperCase()}
+          THEME: {wallpaper.toUpperCase()}
         </button>
 
         {/* CRT Mode Cycler */}
         <button
           className="taskbar-tool-btn crt-btn"
-          onClick={cycleCrt}
+          data-custom-sfx="true"
+          onClick={() => {
+            playCrtSwitch();
+            cycleCrt();
+          }}
+          onPointerEnter={playHoverTick}
           title={`CRT Effect: ${crtMode.toUpperCase()} (Click to toggle)`}
         >
           CRT: {crtMode.toUpperCase()}
+        </button>
+
+        {/* CGI VFX Toggle */}
+        <button
+          className={`taskbar-tool-btn ${vfxOn ? 'vfx-active' : ''}`}
+          data-custom-sfx="true"
+          onClick={handleToggleVfx}
+          onPointerEnter={playHoverTick}
+          title="Toggle live CGI background visual effects"
+        >
+          {vfxOn ? 'VFX: ON' : 'VFX: OFF'}
         </button>
 
         <span aria-label="Visitor count">
@@ -586,7 +699,13 @@ export default function App() {
 
         {MUSIC && (
           <>
-            <audio ref={au} src={MUSIC} loop />
+            <audio
+              ref={au}
+              src={MUSIC}
+              loop
+              onPlay={() => setPlay(true)}
+              onPause={() => setPlay(false)}
+            />
             <button
               onClick={toggleMusic}
               aria-label={play ? 'Pause music' : 'Play music'}
@@ -603,7 +722,9 @@ export default function App() {
       {showBackToTop && (
         <button
           className="back-to-top"
+          data-custom-sfx="true"
           onClick={scrollToTop}
+          onPointerEnter={playHoverTick}
           title="Back to top"
           aria-label="Back to top"
         >

@@ -3,7 +3,7 @@ import { db } from '../../firebase';
 import { doc, deleteDoc } from 'firebase/firestore';
 import { md, formatDate } from '../../constants';
 import { useToast } from '../Toast';
-import { playCassetteClick } from '../../utils/sound';
+import { playCassetteClick, playVinylDrop } from '../../utils/sound';
 
 /**
  * Parse music metadata from extra (e.g. "Tatsuro Yamashita · City Pop · 1982 · Sparkle")
@@ -57,7 +57,11 @@ export default function MusicRecord({ r, admin = false, onEdit, reload, index = 
   };
 
   const toggleSpin = () => {
-    playCassetteClick();
+    if (!isPlaying) {
+      playVinylDrop();
+    } else {
+      playCassetteClick();
+    }
     setIsPlaying(!isPlaying);
   };
 

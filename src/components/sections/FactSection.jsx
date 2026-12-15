@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react';
 import IdBadgeFact from './IdBadgeFact';
-import { playPaperTear } from '../../utils/sound';
+import { playCardShuffle } from '../../utils/sound';
 
 export default function FactSection({ items, admin = false, onEdit, reload }) {
   const [search, setSearch] = useState('');
@@ -24,7 +24,7 @@ export default function FactSection({ items, admin = false, onEdit, reload }) {
 
   const rollRandomFact = () => {
     if (!items.length) return;
-    playPaperTear();
+    playCardShuffle();
     const randomItem = items[Math.floor(Math.random() * items.length)];
     setHighlightedId(randomItem.id);
   };

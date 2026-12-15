@@ -72,26 +72,26 @@ body {
 }
 
 /* --------------------------------------------------------------------------
-   Typography — Sculptural Cinema Serif & Humanist Monospace
+   Typography — Unified IBM Plex Superfamily (Zero Font Mismatch)
    -------------------------------------------------------------------------- */
 h1 {
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: 'IBM Plex Serif', Georgia, serif;
   font-weight: 500;
   font-style: italic;
-  font-size: clamp(50px, 8vw, 72px);
-  line-height: 0.96;
-  letter-spacing: -0.025em;
+  font-size: clamp(44px, 6.5vw, 60px);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
   color: var(--paper);
   text-shadow: 2px 3px 0 rgba(0, 0, 0, 0.35);
-  margin: 10px 0 12px;
+  margin: 10px 0 10px;
 }
 
 .by {
   margin: 0 0 22px;
   color: var(--paper);
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 11.5px;
-  letter-spacing: 0.24em;
+  font-size: 11px;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   opacity: 0.78;
 }
@@ -5749,19 +5749,25 @@ select:focus-visible {
 
 
 /* ==========================================================================
-   ART-HOUSE TYPOGRAPHY OVERHAUL + HOMEPAGE AMBIENT MOTION & SFX POLISH
+   UNIFIED IBM PLEX TYPOGRAPHY + 6 CREATIVE WORLD THEMES + HOMEPAGE MOTION
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   1. Sculptural Cinema Display + Literary Reading + Crisp Technical Mono
+   1. Unified IBM Plex Family (Serif Titles + Sans Prose + Mono Shell)
    -------------------------------------------------------------------------- */
-body {
-  font-family: 'Spectral', Georgia, serif;
-  font-size: 16.5px;
-  line-height: 1.75;
+:root {
+  --font-serif: 'IBM Plex Serif', 'Noto Sans Devanagari', 'Noto Sans Bengali', Georgia, serif;
+  --font-sans: 'IBM Plex Sans', 'Noto Sans Devanagari', 'Noto Sans Bengali', sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Noto Sans Devanagari', 'Noto Sans Bengali', monospace;
 }
 
-/* Warm literary reading body inside windows, essays, letters, reviews */
+body {
+  font-family: var(--font-sans);
+  font-size: 15.5px;
+  line-height: 1.72;
+}
+
+/* Harmonized readable prose body across every window & card */
 .body,
 .md,
 .editorial-body,
@@ -5777,12 +5783,12 @@ body {
 .blueprint-desc,
 .id-badge-desc,
 .guestbook-msg {
-  font-family: 'Spectral', 'Noto Sans Devanagari', 'Noto Sans Bengali', Georgia, serif !important;
-  font-size: 16.5px;
-  line-height: 1.82;
+  font-family: var(--font-sans) !important;
+  font-size: 15.5px;
+  line-height: 1.78;
 }
 
-/* Expressive Art-House Cinema Serif Titles */
+/* Harmonized Serif Headings — identical geometric skeleton as Sans & Mono */
 h2, h3,
 .section-banner-heading,
 .editorial-title,
@@ -5798,60 +5804,57 @@ h2, h3,
 .blueprint-title,
 .id-badge-title,
 .sticky-title {
-  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-family: var(--font-serif) !important;
   font-weight: 500;
-  letter-spacing: -0.012em;
+  letter-spacing: -0.015em;
 }
 
 .section-banner-heading {
-  font-size: 34px !important;
-  font-weight: 500;
-  letter-spacing: -0.015em;
-  text-transform: none;
+  font-size: 26px !important;
+  line-height: 1.2;
 }
 
 .section-banner-sub,
 .airmail-pen,
 .poem-epigraph {
-  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-family: var(--font-serif) !important;
   font-style: italic;
-  font-size: 18px;
-  letter-spacing: 0.01em;
+  font-size: 15px;
 }
 
 .quote-text {
-  font-size: 23px !important;
+  font-size: 20px !important;
   font-style: italic;
-  line-height: 1.6 !important;
+  line-height: 1.62 !important;
 }
 
 .quote-author {
-  font-family: 'IBM Plex Mono', monospace !important;
-  font-size: 12px !important;
+  font-family: var(--font-mono) !important;
+  font-size: 11.5px !important;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
-/* Poem Font Switcher: IBM Plex Mono Typewriter vs Cormorant Garamond Serif */
+/* Poem Font Switcher: IBM Plex Mono Typewriter vs IBM Plex Serif */
 .poem-section-wrap.font-serif .poem-verses,
 .poem-verses.font-serif {
-  font-family: 'Cormorant Garamond', Georgia, serif !important;
-  font-size: 21px !important;
-  line-height: 1.75 !important;
-  letter-spacing: 0.005em !important;
+  font-family: var(--font-serif) !important;
+  font-size: 17px !important;
+  line-height: 1.85 !important;
 }
 
 .poem-section-wrap.font-typewriter .poem-verses,
 .poem-verses.font-typewriter {
-  font-family: 'IBM Plex Mono', monospace !important;
-  font-size: 14.5px !important;
+  font-family: var(--font-mono) !important;
+  font-size: 14px !important;
   line-height: 28px !important;
 }
 
-/* Crisp Architectural Monospace for OS Shell, Labels, Buttons, Metadata */
+/* Unified Monospace across ALL OS Chrome, Badges, Inputs, Toolbars */
 .bar,
 .task,
 .ico,
+.badge,
 .taskbar-tool-btn,
 .filter-label,
 .filter-btn,
@@ -5888,45 +5891,45 @@ h2, h3,
 .now-field label,
 .now-window .body,
 input, textarea, select, button {
-  font-family: 'IBM Plex Mono', 'Noto Sans Devanagari', 'Noto Sans Bengali', monospace !important;
+  font-family: var(--font-mono) !important;
 }
 
 .bar {
-  font-size: 13px !important;
-  letter-spacing: 0.08em;
+  font-size: 12.5px !important;
+  letter-spacing: 0.06em;
   text-transform: lowercase;
 }
 
 .ico {
-  font-size: 12px !important;
+  font-size: 11.5px !important;
   letter-spacing: 0.02em;
 }
 
 .task {
-  font-size: 12.5px !important;
-  letter-spacing: 0.04em;
+  font-size: 12px !important;
+  letter-spacing: 0.03em;
   flex-wrap: wrap;
 }
 
 .taskbar-tool-btn {
   font-size: 11px !important;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   padding: 2px 8px;
 }
 
 .taskbar-tool-btn.rain-active {
   border-color: var(--accent) !important;
   color: var(--accent) !important;
-  background: rgba(224, 164, 88, 0.12);
+  background: rgba(224, 164, 88, 0.14);
 }
 
 .stub-rating-val {
-  font-size: 20px !important;
+  font-size: 18px !important;
 }
 
 .led-glow-text {
-  font-size: 15px !important;
-  letter-spacing: 0.08em;
+  font-size: 14px !important;
+  letter-spacing: 0.06em;
 }
 
 .ticket-title,
@@ -5935,18 +5938,295 @@ input, textarea, select, button {
 .music-album-title,
 .cartridge-title,
 .metro-station-title {
-  font-size: 26px !important;
-  line-height: 1.2 !important;
+  font-size: 21px !important;
+  line-height: 1.28 !important;
 }
 
 .writer-textarea {
-  font-family: 'IBM Plex Mono', 'Noto Sans Devanagari', 'Noto Sans Bengali', monospace !important;
-  font-size: 14px;
-  line-height: 1.75;
+  font-family: var(--font-mono) !important;
+  font-size: 13.5px;
+  line-height: 1.72;
 }
 
 /* --------------------------------------------------------------------------
-   2. Homepage Ambient Motion Canvas & Tactile Icon Choreography
+   2. Six Creative World Themes (Transforms Complete Visual World)
+   -------------------------------------------------------------------------- */
+
+/* WORLD 1: CHUNGKING EXPRESS (2:00 AM Rain) */
+[data-wallpaper="chungking"] {
+  --bg: #0b1416;
+  --bg2: #152225;
+  --paper: #151c1f;
+  --ink: #eae2d3;
+  --rose: #b8443e;
+  --sage: #4a786b;
+  --sky: #2c4a52;
+  --accent: #e59f47;
+  --neon-rose: #d9524a;
+  --neon-sky: #e59f47;
+  --card-border: rgba(234, 226, 211, 0.16);
+  --input-bg: #1d262b;
+  --shadow: #05090a;
+  --chrome: #1c272b;
+  --chrome-ink: #eae2d3;
+}
+
+[data-wallpaper="chungking"] body {
+  background:
+    radial-gradient(circle at 18% 22%, rgba(229, 159, 71, 0.14) 0%, transparent 42%),
+    radial-gradient(circle at 82% 76%, rgba(184, 68, 62, 0.14) 0%, transparent 44%),
+    linear-gradient(165deg, #091113 0%, #142124 60%, #0d1316 100%) !important;
+}
+
+[data-wallpaper="chungking"] .home-view h1 {
+  color: #f0e6d2 !important;
+  text-shadow: 2px 3px 0 #8a2c27;
+}
+
+[data-wallpaper="chungking"] .home-view .by,
+[data-wallpaper="chungking"] .ico {
+  color: #eae2d3 !important;
+}
+
+/* WORLD 2: TOKYO '94 TRINITRON */
+[data-wallpaper="tokyo94"] {
+  --bg: #0c0f1d;
+  --bg2: #17152b;
+  --paper: #131726;
+  --ink: #e2e7f5;
+  --rose: #b8427a;
+  --sage: #449678;
+  --sky: #334a80;
+  --accent: #68e8b5;
+  --neon-rose: #e85a9c;
+  --neon-sky: #68e8b5;
+  --card-border: rgba(104, 232, 181, 0.18);
+  --input-bg: #1b2036;
+  --shadow: #04060e;
+  --chrome: #b5b2a8;
+  --chrome-ink: #17181d;
+}
+
+[data-wallpaper="tokyo94"] body {
+  background:
+    repeating-linear-gradient(0deg, rgba(104, 232, 181, 0.025) 0 1px, transparent 1px 3px),
+    radial-gradient(circle at 80% 18%, rgba(232, 90, 156, 0.13) 0%, transparent 45%),
+    linear-gradient(160deg, #0b0e1a 0%, #17152b 100%) !important;
+}
+
+[data-wallpaper="tokyo94"] .home-view h1 {
+  color: #68e8b5 !important;
+  text-shadow: 2px 3px 0 #a12961;
+}
+
+[data-wallpaper="tokyo94"] .home-view .by,
+[data-wallpaper="tokyo94"] .ico {
+  color: #d6deef !important;
+}
+
+/* WORLD 3: RISOGRAPH ART ZINE (Cotton Paper + Vermilion & Cobalt Print Ink) */
+[data-wallpaper="risograph"] {
+  --bg: #efe8da;
+  --bg2: #e4dac6;
+  --paper: #f7f2e8;
+  --ink: #171b26;
+  --rose: #e04a32;
+  --sage: #387556;
+  --sky: #23478b;
+  --accent: #e04a32;
+  --neon-rose: #e04a32;
+  --neon-sky: #23478b;
+  --card-border: rgba(35, 71, 139, 0.24);
+  --input-bg: #ece3d2;
+  --shadow: #23478b;
+  --chrome: #23478b;
+  --chrome-ink: #f7f2e8;
+}
+
+[data-wallpaper="risograph"] body {
+  background-color: #efe8da !important;
+  background-image:
+    radial-gradient(rgba(35, 71, 139, 0.14) 1px, transparent 1px),
+    radial-gradient(rgba(224, 74, 50, 0.1) 1px, transparent 1px) !important;
+  background-size: 16px 16px !important;
+  background-position: 0 0, 8px 8px !important;
+}
+
+[data-wallpaper="risograph"] .win {
+  border: 2px solid #23478b !important;
+  box-shadow: 6px 6px 0 #e04a32 !important;
+}
+
+[data-wallpaper="risograph"] .ico > span:first-child {
+  background: #f7f2e8 !important;
+  color: #23478b !important;
+  border: 2px solid #23478b !important;
+  box-shadow: 3px 3px 0 #e04a32 !important;
+}
+
+[data-wallpaper="risograph"] .ico > span:first-child svg {
+  stroke: #23478b !important;
+}
+
+[data-wallpaper="risograph"] .home-view h1 {
+  color: #23478b !important;
+  text-shadow: 3px 3px 0 #e04a32;
+}
+
+[data-wallpaper="risograph"] .home-view .by,
+[data-wallpaper="risograph"] .ico {
+  color: #171b26 !important;
+}
+
+/* WORLD 4: RAINY GREENHOUSE (Botanical Conservatory Moss & Copper) */
+[data-wallpaper="botanica"] {
+  --bg: #111914;
+  --bg2: #19261d;
+  --paper: #17211a;
+  --ink: #e4ebdf;
+  --rose: #9e5a49;
+  --sage: #6e9c7a;
+  --sky: #3b5e4b;
+  --accent: #d89c4a;
+  --neon-rose: #d89c4a;
+  --neon-sky: #88b594;
+  --card-border: rgba(136, 181, 148, 0.2);
+  --input-bg: #1e2b22;
+  --shadow: #060b08;
+  --chrome: #213026;
+  --chrome-ink: #e4ebdf;
+}
+
+[data-wallpaper="botanica"] body {
+  background:
+    radial-gradient(circle at 75% 20%, rgba(136, 181, 148, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 20% 80%, rgba(216, 156, 74, 0.1) 0%, transparent 45%),
+    linear-gradient(160deg, #0e1611 0%, #19261d 100%) !important;
+}
+
+[data-wallpaper="botanica"] .win {
+  border: 1px solid #88b59466 !important;
+  box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.5) !important;
+}
+
+[data-wallpaper="botanica"] .home-view h1 {
+  color: #d89c4a !important;
+  text-shadow: 2px 3px 0 #26422f;
+}
+
+[data-wallpaper="botanica"] .home-view .by,
+[data-wallpaper="botanica"] .ico {
+  color: #d9e4d3 !important;
+}
+
+/* WORLD 5: ARCHITECTURAL CYANOTYPE / BLUEPRINT */
+[data-wallpaper="blueprint"] {
+  --bg: #0b284d;
+  --bg2: #103768;
+  --paper: #0e315d;
+  --ink: #eef6ff;
+  --rose: #4aa3df;
+  --sage: #64d2ff;
+  --sky: #1e5799;
+  --accent: #64d2ff;
+  --neon-rose: #64d2ff;
+  --neon-sky: #a2e3ff;
+  --card-border: rgba(162, 227, 255, 0.25);
+  --input-bg: #133e73;
+  --shadow: #05162d;
+  --chrome: #09213f;
+  --chrome-ink: #eef6ff;
+}
+
+[data-wallpaper="blueprint"] body {
+  background-color: #0b284d !important;
+  background-image:
+    linear-gradient(rgba(162, 227, 255, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(162, 227, 255, 0.12) 1px, transparent 1px),
+    linear-gradient(rgba(162, 227, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(162, 227, 255, 0.05) 1px, transparent 1px) !important;
+  background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px !important;
+}
+
+[data-wallpaper="blueprint"] .win {
+  border: 1px solid #64d2ff !important;
+  box-shadow: none !important;
+}
+
+[data-wallpaper="blueprint"] .ico > span:first-child {
+  background: rgba(14, 49, 93, 0.85) !important;
+  color: #eef6ff !important;
+  border: 1px solid #64d2ff !important;
+  box-shadow: none !important;
+}
+
+[data-wallpaper="blueprint"] .ico > span:first-child svg {
+  stroke: #eef6ff !important;
+}
+
+[data-wallpaper="blueprint"] .home-view h1 {
+  color: #eef6ff !important;
+  text-shadow: 2px 2px 0 rgba(100, 210, 255, 0.45);
+}
+
+[data-wallpaper="blueprint"] .home-view .by,
+[data-wallpaper="blueprint"] .ico {
+  color: #d6ebff !important;
+}
+
+/* WORLD 6: SUPER-8 KODACHROME (Sepia Dusk + Aged Cream Emulsion) */
+[data-wallpaper="super8"] {
+  --bg: #271a12;
+  --bg2: #3a261a;
+  --paper: #f4ead4;
+  --ink: #2a1b12;
+  --rose: #b8442a;
+  --sage: #6d7f5c;
+  --sky: #d4882a;
+  --accent: #b8442a;
+  --neon-rose: #b8442a;
+  --neon-sky: #9c5a18;
+  --card-border: rgba(42, 27, 18, 0.18);
+  --input-bg: #ebdec1;
+  --shadow: #140c07;
+  --chrome: #d8c8a8;
+  --chrome-ink: #2a1b12;
+}
+
+[data-wallpaper="super8"] body {
+  background:
+    radial-gradient(circle at 25% 25%, rgba(212, 136, 42, 0.18) 0%, transparent 50%),
+    linear-gradient(160deg, #241710 0%, #3d281b 100%) !important;
+}
+
+[data-wallpaper="super8"] .win {
+  border-radius: 4px !important;
+  border: 2px solid #593b28 !important;
+  box-shadow: 5px 6px 0 rgba(15, 9, 5, 0.65) !important;
+}
+
+[data-wallpaper="super8"] .ico > span:first-child {
+  background: #f4ead4 !important;
+  color: #2a1b12 !important;
+  border-color: #593b28 !important;
+}
+
+[data-wallpaper="super8"] .ico > span:first-child svg {
+  stroke: #2a1b12 !important;
+}
+
+[data-wallpaper="super8"] .home-view h1 {
+  color: #f4ead4 !important;
+  text-shadow: 2px 3px 0 #b8442a;
+}
+
+[data-wallpaper="super8"] .home-view .by,
+[data-wallpaper="super8"] .ico {
+  color: #eddcc0 !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. Homepage Ambient Motion Canvas & Tactile Icon Choreography
    -------------------------------------------------------------------------- */
 .ambient-motion-canvas {
   position: fixed;
@@ -5962,7 +6242,6 @@ input, textarea, select, button {
   z-index: 1;
 }
 
-/* Subtle poetic drift on homepage entrance */
 @keyframes iconArrive {
   from {
     opacity: 0;
@@ -5996,7 +6275,6 @@ input, textarea, select, button {
   box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35), 3px 3px var(--accent) !important;
 }
 
-/* Subtle slow shimmer on hero title */
 .hero-title {
   animation: heroArrive 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -6021,5 +6299,102 @@ input, textarea, select, button {
   .hero-title,
   .now-window {
     animation: none !important;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   4. Smooth Theme Transitions & Tactile Desktop Hover Sheen
+   -------------------------------------------------------------------------- */
+body,
+.win,
+.bar,
+.task {
+  transition: background-color 0.45s ease, color 0.25s ease, border-color 0.35s ease;
+}
+
+.ico > span:first-child {
+  position: relative;
+  overflow: hidden;
+}
+
+.ico > span:first-child::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.28) 50%, transparent 80%);
+  transform: translateX(-120%);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.ico:hover > span:first-child::after {
+  transform: translateX(120%);
+}
+
+.now-window {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+}
+
+.now-window:hover {
+  transform: translateY(-2px);
+}
+
+
+/* --------------------------------------------------------------------------
+   5. Homepage 3D CGI Stage Depth & Parallax Tilt
+   -------------------------------------------------------------------------- */
+.home-vfx-stage {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  transform: perspective(1400px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  transform-style: preserve-3d;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.taskbar-tool-btn.vfx-active {
+  border-color: var(--neon-sky) !important;
+  color: var(--neon-sky) !important;
+  background: rgba(229, 159, 71, 0.1);
+}
+
+@media (max-width: 768px), (prefers-reduced-motion: reduce) {
+  .home-vfx-stage {
+    transform: none !important;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   6. Single-Row Mobile Taskbar & Crisp 3D Hover Polish
+   -------------------------------------------------------------------------- */
+.task {
+  flex-wrap: nowrap !important;
+  overflow-x: auto;
+  scrollbar-width: none;
+  white-space: nowrap;
+}
+
+.task::-webkit-scrollbar {
+  display: none;
+}
+
+.taskbar-tool-btn,
+.task a,
+.task span {
+  flex-shrink: 0;
+}
+
+.home-vfx-stage {
+  will-change: auto;
+}
+
+@media (max-width: 640px) {
+  .desk {
+    padding: 12px 10px 84px !important;
+  }
+  .back-to-top {
+    bottom: 58px;
   }
 }

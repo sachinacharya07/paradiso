@@ -3,7 +3,7 @@ import { db } from '../../firebase';
 import { doc, deleteDoc } from 'firebase/firestore';
 import { md, formatDate } from '../../constants';
 import { useToast } from '../Toast';
-import { playPaperTear } from '../../utils/sound';
+import { playPageTurn } from '../../utils/sound';
 
 /**
  * Parse book metadata from extra string (e.g. "Haruki Murakami · 5/5 · Finished · 1987")
@@ -126,7 +126,7 @@ export default function BookCard({ r, admin = false, onEdit, reload, index = 0 }
               type="button"
               className="book-expand-btn"
               onClick={() => {
-                playPaperTear();
+                playPageTurn();
                 setExpanded(!expanded);
               }}
             >

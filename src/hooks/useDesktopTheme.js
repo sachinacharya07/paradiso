@@ -1,18 +1,16 @@
 import { useState, useEffect, useCallback } from 'react';
 import { isMuted, setMuted } from '../utils/sound';
 
-const WALLPAPER_KEY = 'paradiso-wallpaper-v2';
+const WALLPAPER_KEY = 'paradiso-world-theme-v3';
 const CRT_KEY = 'paradiso-crt-mode-v2';
 
 export const WALLPAPERS = [
-  { id: 'midnight', name: 'Wong Kar-wai Midnight', color: 'linear-gradient(160deg, #11161b, #1d262b)' },
-  { id: 'teal', name: 'Windows 95 Teal', color: '#006e6e' },
-  { id: 'rainydusk', name: 'Rainy Neon Dusk', color: 'linear-gradient(160deg, #252b34, #3b3038)' },
-  { id: 'parchment', name: 'Aged Zine Paper', color: '#ebe4d5' },
-  { id: 'sakura', name: 'Tokyo Rain Sakura', color: 'linear-gradient(135deg, #2b2029 0%, #3d2c3a 100%)' },
-  { id: 'matrix', name: 'Phosphor CRT', color: '#0f2814' },
-  { id: 'synthwave', name: 'Crimson Horizon', color: '#1a1118' },
-  { id: 'macos', name: 'Classic System 7', color: '#c8c4bc' },
+  { id: 'chungking', name: 'Chungking Express (2AM)', color: 'linear-gradient(160deg, #0b1416, #182326)' },
+  { id: 'tokyo94', name: 'Tokyo 94 Trinitron', color: 'linear-gradient(160deg, #0e111d, #1c192b)' },
+  { id: 'risograph', name: 'Risograph Art Zine', color: '#efe8da' },
+  { id: 'botanica', name: 'Rainy Greenhouse', color: '#131c17' },
+  { id: 'blueprint', name: 'Cyanotype Draft', color: '#0b284d' },
+  { id: 'super8', name: 'Super-8 Kodachrome', color: 'linear-gradient(160deg, #271a12, #f4ead4)' },
 ];
 
 export const CRT_MODES = ['subtle', 'retro', 'off'];
@@ -20,9 +18,11 @@ export const CRT_MODES = ['subtle', 'retro', 'off'];
 export function useDesktopTheme() {
   const [wallpaper, setWallpaper] = useState(() => {
     try {
-      return localStorage.getItem(WALLPAPER_KEY) || 'midnight';
+      const saved = localStorage.getItem(WALLPAPER_KEY);
+      if (saved && WALLPAPERS.some(w => w.id === saved)) return saved;
+      return 'chungking';
     } catch {
-      return 'midnight';
+      return 'chungking';
     }
   });
 
@@ -36,7 +36,6 @@ export function useDesktopTheme() {
 
   const [muted, setMutedState] = useState(() => isMuted());
 
-  // Apply wallpaper
   useEffect(() => {
     document.documentElement.setAttribute('data-wallpaper', wallpaper);
     try {
@@ -46,7 +45,6 @@ export function useDesktopTheme() {
     }
   }, [wallpaper]);
 
-  // Apply CRT mode
   useEffect(() => {
     document.documentElement.setAttribute('data-crt', crtMode);
     try {

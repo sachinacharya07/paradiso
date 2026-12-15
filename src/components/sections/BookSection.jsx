@@ -1,7 +1,7 @@
 import { useState, useMemo } from 'react';
 import BookCard, { parseBookMeta } from './BookCard';
 import SectionIcon from '../SectionIcon';
-import { playPaperTear, playBeep } from '../../utils/sound';
+import { playPageTurn, playBeep } from '../../utils/sound';
 
 function parseRatingOutOfFive(meta) {
   const frac = String(meta.rating || '').match(/(\d+(?:\.\d+)?)\s*\/\s*(\d+)/);
@@ -122,7 +122,7 @@ export default function BookSection({ items, admin = false, onEdit, reload }) {
           <button
             className={`filter-btn ${statusFilter === 'all' ? 'active' : ''}`}
             onClick={() => {
-              playPaperTear();
+              playPageTurn();
               setStatusFilter('all');
             }}
           >
@@ -131,7 +131,7 @@ export default function BookSection({ items, admin = false, onEdit, reload }) {
           <button
             className={`filter-btn ${statusFilter === 'finished' ? 'active' : ''}`}
             onClick={() => {
-              playPaperTear();
+              playPageTurn();
               setStatusFilter('finished');
             }}
           >
@@ -140,7 +140,7 @@ export default function BookSection({ items, admin = false, onEdit, reload }) {
           <button
             className={`filter-btn ${statusFilter === 'reading' ? 'active' : ''}`}
             onClick={() => {
-              playPaperTear();
+              playPageTurn();
               setStatusFilter('reading');
             }}
           >
@@ -150,7 +150,7 @@ export default function BookSection({ items, admin = false, onEdit, reload }) {
             <button
               className={`filter-btn ${statusFilter === 'tbr' ? 'active' : ''}`}
               onClick={() => {
-                playPaperTear();
+                playPageTurn();
                 setStatusFilter('tbr');
               }}
             >
@@ -160,7 +160,7 @@ export default function BookSection({ items, admin = false, onEdit, reload }) {
           <button
             className={`filter-btn ${statusFilter === '5star' ? 'active' : ''}`}
             onClick={() => {
-              playPaperTear();
+              playPageTurn();
               setStatusFilter('5star');
             }}
           >

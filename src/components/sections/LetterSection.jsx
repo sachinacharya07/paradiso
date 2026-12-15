@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react';
 import AirmailLetter from './AirmailLetter';
-import { playPaperTear, playBeep } from '../../utils/sound';
+import { playPageTurn, playBeep } from '../../utils/sound';
 
 export default function LetterSection({ items, admin = false, onEdit, reload }) {
   const [nameQuery, setNameQuery] = useState('');
@@ -101,7 +101,7 @@ export default function LetterSection({ items, admin = false, onEdit, reload }) 
               type="button"
               className={`recipient-chip ${selectedRecipient === 'all' && !nameQuery ? 'active' : ''}`}
               onClick={() => {
-                playPaperTear();
+                playPageTurn();
                 setSelectedRecipient('all');
                 setNameQuery('');
               }}
@@ -115,7 +115,7 @@ export default function LetterSection({ items, admin = false, onEdit, reload }) 
                 type="button"
                 className={`recipient-chip ${selectedRecipient.toLowerCase() === name.toLowerCase() ? 'active' : ''}`}
                 onClick={() => {
-                  playPaperTear();
+                  playPageTurn();
                   setSelectedRecipient(name);
                   setNameQuery('');
                 }}

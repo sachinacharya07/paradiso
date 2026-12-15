@@ -3,6 +3,7 @@ import { db } from '../firebase';
 import { collection, getDocs } from 'firebase/firestore';
 import { NAME, md } from '../constants';
 import Loader from './Loader';
+import { playSoftKey, playPageTurn } from '../utils/sound';
 
 /**
  * Search component — filters entries by title/body across all sections.
@@ -86,7 +87,10 @@ export default function Search({ admin = false, onNavigate }) {
           className="search-input"
           placeholder='search entries… (press "/" to focus)'
           value={queryStr}
-          onChange={e => setQueryStr(e.target.value)}
+          onChange={e => {
+            playSoftKey();
+            setQueryStr(e.target.value);
+          }}
         />
         {queryStr && (
           <button
@@ -117,7 +121,10 @@ export default function Search({ admin = false, onNavigate }) {
                 <article
                   key={r.id}
                   className="card search-result"
-                  onClick={() => setExpanded(expanded === r.id ? null : r.id)}
+                  onClick={() => {
+                    playPageTurn();
+                    setExpanded(expanded === r.id ? null : r.id);
+                  }}
                 >
                   <h3>{r.title || 'untitled'}</h3>
                   <small>{NAME[r.type]}</small>

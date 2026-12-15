@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
+import { playCameraShutter } from '../utils/sound';
 
 const STORAGE_KEY = 'paradiso-scrap-positions';
 
@@ -59,6 +60,7 @@ export default function Scrapbook({ items }) {
   };
 
   const handleDown = (e, id) => {
+    playCameraShutter();
     e.target.setPointerCapture(e.pointerId);
     dragging.current = id;
   };

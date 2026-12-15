@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
-import { WALLPAPERS, CRT_MODES } from '../hooks/useDesktopTheme';
-import { playBeep } from '../utils/sound';
+import { WALLPAPERS } from '../hooks/useDesktopTheme';
+import { playBeep, playMenuPop, playHoverTick, playThemeShift, playCrtSwitch } from '../utils/sound';
 
 /**
  * Windows 95-style desktop right-click context menu.
@@ -24,7 +24,7 @@ export default function DesktopContextMenu({
         return;
       }
       e.preventDefault();
-      playBeep();
+      playMenuPop();
       const x = Math.min(window.innerWidth - 200, Math.max(8, e.clientX));
       const y = Math.min(window.innerHeight - 240, Math.max(8, e.clientY));
       const openSubmenuLeft = x + 370 > window.innerWidth;
@@ -57,13 +57,16 @@ export default function DesktopContextMenu({
         <span>Desktop Options</span>
       </div>
       <div className="context-items">
-        {/* Wallpapers Submenu */}
+        {/* Creative Themes Submenu */}
         <div
           className="context-item context-submenu-parent"
-          onMouseEnter={() => setShowWallpapers(true)}
+          onMouseEnter={() => {
+            playHoverTick();
+            setShowWallpapers(true);
+          }}
           onClick={() => setShowWallpapers(!showWallpapers)}
         >
-          <span>🖼 Wallpaper</span>
+          <span>🎨 Creative Themes</span>
           <span className="context-arrow">▶</span>
 
           {showWallpapers && (
@@ -79,8 +82,9 @@ export default function DesktopContextMenu({
                 <div
                   key={wp.id}
                   className={`context-item ${wallpaper === wp.id ? 'active' : ''}`}
+                  onMouseEnter={playHoverTick}
                   onClick={() => {
-                    playBeep();
+                    playThemeShift();
                     setWallpaper(wp.id);
                     setPos(null);
                   }}
@@ -96,8 +100,9 @@ export default function DesktopContextMenu({
         {/* Cycle CRT Mode */}
         <div
           className="context-item"
+          onMouseEnter={playHoverTick}
           onClick={() => {
-            playBeep();
+            playCrtSwitch();
             cycleCrt();
           }}
         >

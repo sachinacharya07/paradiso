@@ -12,7 +12,7 @@ import {
   serverTimestamp,
 } from 'firebase/firestore';
 import { useToast } from './Toast';
-import { playTypewriterClick, playBeep } from '../utils/sound';
+import { playTypewriterClick, playStampThud } from '../utils/sound';
 
 export const PIXEL_STAMPS = [
   { id: 'invader', icon: '👾', label: 'Retro Invader' },
@@ -173,7 +173,7 @@ export default function Guestbook({ admin }) {
                   type="button"
                   className={`stamp-opt-btn ${selectedStamp === s.icon ? 'selected' : ''}`}
                   onClick={() => {
-                    playBeep();
+                    playStampThud();
                     setSelectedStamp(s.icon);
                   }}
                   title={s.label}

@@ -3,7 +3,7 @@ import { db } from '../../firebase';
 import { doc, deleteDoc } from 'firebase/firestore';
 import { md, formatDate } from '../../constants';
 import { useToast } from '../Toast';
-import { playPaperTear } from '../../utils/sound';
+import { playCameraShutter } from '../../utils/sound';
 
 /**
  * Vintage Airmail Envelope & Letter Component for Letters (✉)
@@ -77,7 +77,7 @@ export default function AirmailLetter({ r, admin = false, onEdit, reload, index 
                 <div
                   className="airmail-small-photo"
                   onClick={() => {
-                    playPaperTear();
+                    playCameraShutter();
                     setPhotoEnlarged(true);
                   }}
                   title="Click to expand photo"

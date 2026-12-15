@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react';
 import QuotePoster from './QuotePoster';
-import { playPaperTear, playBeep } from '../../utils/sound';
+import { playCardShuffle, playBeep } from '../../utils/sound';
 
 function getQuoteAuthor(r) {
   if (r.title && r.body) return r.title.trim();
@@ -54,7 +54,7 @@ export default function QuoteSection({ items, admin = false, onEdit, reload }) {
 
   const pickSpotlight = () => {
     if (!items.length) return;
-    playPaperTear();
+    playCardShuffle();
     const randomItem = items[Math.floor(Math.random() * items.length)];
     setSpotlightId(randomItem.id);
   };

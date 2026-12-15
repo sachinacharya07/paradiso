@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react';
 import BucketDiary from './BucketDiary';
-import { playPaperTear, playBeep } from '../../utils/sound';
+import { playStampThud, playBeep } from '../../utils/sound';
 
 export default function BucketSection({ items, admin = false, onEdit, reload }) {
   const [filter, setFilter] = useState('all'); // 'all', 'achieved', 'pending'
@@ -75,7 +75,7 @@ export default function BucketSection({ items, admin = false, onEdit, reload }) 
           <button
             className={`filter-btn ${filter === 'all' ? 'active' : ''}`}
             onClick={() => {
-              playPaperTear();
+              playStampThud();
               setFilter('all');
             }}
           >
@@ -84,7 +84,7 @@ export default function BucketSection({ items, admin = false, onEdit, reload }) 
           <button
             className={`filter-btn ${filter === 'achieved' ? 'active' : ''}`}
             onClick={() => {
-              playPaperTear();
+              playStampThud();
               setFilter('achieved');
             }}
           >
@@ -93,7 +93,7 @@ export default function BucketSection({ items, admin = false, onEdit, reload }) 
           <button
             className={`filter-btn ${filter === 'pending' ? 'active' : ''}`}
             onClick={() => {
-              playPaperTear();
+              playStampThud();
               setFilter('pending');
             }}
           >

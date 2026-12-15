@@ -1,7 +1,7 @@
 import { useState, useMemo } from 'react';
 import GameCartridge, { parseGameMeta } from './GameCartridge';
 import SectionIcon from '../SectionIcon';
-import { playBeep } from '../../utils/sound';
+import { playArcadeClick } from '../../utils/sound';
 
 export default function GameSection({ items, admin = false, onEdit, reload }) {
   const [statusFilter, setStatusFilter] = useState('all');
@@ -101,7 +101,7 @@ export default function GameSection({ items, admin = false, onEdit, reload }) {
           <button
             className={`filter-btn ${statusFilter === 'all' ? 'active' : ''}`}
             onClick={() => {
-              playBeep();
+              playArcadeClick();
               setStatusFilter('all');
             }}
           >
@@ -110,7 +110,7 @@ export default function GameSection({ items, admin = false, onEdit, reload }) {
           <button
             className={`filter-btn ${statusFilter === 'beaten' ? 'active' : ''}`}
             onClick={() => {
-              playBeep();
+              playArcadeClick();
               setStatusFilter('beaten');
             }}
           >
@@ -119,7 +119,7 @@ export default function GameSection({ items, admin = false, onEdit, reload }) {
           <button
             className={`filter-btn ${statusFilter === 'playing' ? 'active' : ''}`}
             onClick={() => {
-              playBeep();
+              playArcadeClick();
               setStatusFilter('playing');
             }}
           >
@@ -128,7 +128,7 @@ export default function GameSection({ items, admin = false, onEdit, reload }) {
           <button
             className={`filter-btn ${statusFilter === 'backlog' ? 'active' : ''}`}
             onClick={() => {
-              playBeep();
+              playArcadeClick();
               setStatusFilter('backlog');
             }}
           >
@@ -149,7 +149,7 @@ export default function GameSection({ items, admin = false, onEdit, reload }) {
             className="section-sort-select"
             value={sortBy}
             onChange={(e) => {
-              playBeep();
+              playArcadeClick();
               setSortBy(e.target.value);
             }}
           >

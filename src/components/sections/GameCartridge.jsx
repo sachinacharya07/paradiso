@@ -3,7 +3,7 @@ import { db } from '../../firebase';
 import { doc, deleteDoc } from 'firebase/firestore';
 import { md, formatDate } from '../../constants';
 import { useToast } from '../Toast';
-import { playBeep } from '../../utils/sound';
+import { playArcadeClick } from '../../utils/sound';
 
 /**
  * Parse game metadata from extra (e.g. "SNES · 9.5/10 · Beaten · 1994")
@@ -118,7 +118,7 @@ export default function GameCartridge({ r, admin = false, onEdit, reload, index 
                 type="button"
                 className="cartridge-expand-btn"
                 onClick={() => {
-                  playBeep();
+                  playArcadeClick();
                   setExpanded(!expanded);
                 }}
               >
