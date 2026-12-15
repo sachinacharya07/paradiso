@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useCallback } from 'react';
+import { useEffect, useRef, useState, useCallback, useMemo } from 'react';
 import { db, auth, ADMIN, SITE, MUSIC } from './firebase';
 import {
   doc,
@@ -31,7 +31,7 @@ export default function App() {
   const [rnd, setRnd] = useState(null);
   const [play, setPlay] = useState(false);
   const [showBackToTop, setShowBackToTop] = useState(false);
-  const [entryCounts, setEntryCounts] = useState({});
+  const [rawEntryMeta, setRawEntryMeta] = useState([]);
   const [showSpecs, setShowSpecs] = useState(false);
   const [liveTrack, setLiveTrack] = useState(null);
 
@@ -43,6 +43,7 @@ export default function App() {
   const {
     wallpaper,
     setWallpaper,
+    cycleWallpaper,
     crtMode,
     cycleCrt,
     muted,
@@ -110,16 +111,16 @@ export default function App() {
       }
     })();
 
-    // Load entry counts for icon badges
+    // Load entry counts metadata for icon badges
     (async () => {
       try {
         const snap = await getDocs(collection(db, 'entries'));
-        const counts = {};
-        snap.docs.forEach((d) => {
-          const type = d.data().type;
-          if (type) counts[type] = (counts[type] || 0) + 1;
-        });
-        setEntryCounts(counts);
+        setRawEntryMeta(
+          snap.docs.map((d) => ({
+            type: d.data().type,
+            draft: !!d.data().draft,
+          }))
+        );
       } catch {
         // non-critical
       }
@@ -130,6 +131,17 @@ export default function App() {
       unsubAuth();
     };
   }, []);
+
+  // Derive visible entry counts (hide drafts from non-admin desktop badges)
+  const entryCounts = useMemo(() => {
+    const counts = {};
+    rawEntryMeta.forEach((item) => {
+      if (item.type && (admin || !item.draft)) {
+        counts[item.type] = (counts[item.type] || 0) + 1;
+      }
+    });
+    return counts;
+  }, [rawEntryMeta, admin]);
 
   // Live Spotify sync via Last.fm API
   useEffect(() => {
@@ -192,14 +204,16 @@ export default function App() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Random entry — strictly personal facts & trivia about Sachin
+  // Random entry — strictly published personal facts & trivia about Sachin
   const random = useCallback(
     async (e) => {
       if (e) e.preventDefault();
       playBeep();
       try {
         const snap = await getDocs(collection(db, 'entries'));
-        const all = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        const all = snap.docs
+          .map((d) => ({ id: d.id, ...d.data() }))
+          .filter((d) => admin || !d.draft);
         const facts = all.filter((d) => d.type === 'fact');
         const thoughts = all.filter((d) => d.type === 'thought');
         const pool = facts.length > 0 ? facts : thoughts.length > 0 ? thoughts : [];
@@ -217,19 +231,25 @@ export default function App() {
         toast('Failed to load random fact: ' + err.message, 'error');
       }
     },
-    [toast]
+    [toast, admin]
   );
 
   // Music toggle with cassette latch sound
-  const toggleMusic = () => {
+  const toggleMusic = async () => {
     if (!au.current) return;
     playCassetteClick();
     if (play) {
       au.current.pause();
+      setPlay(false);
     } else {
-      au.current.play();
+      try {
+        await au.current.play();
+        setPlay(true);
+      } catch (err) {
+        toast('Could not start audio: ' + err.message, 'error');
+        setPlay(false);
+      }
     }
-    setPlay(!play);
   };
 
   const scrollToTop = () => {
@@ -271,7 +291,7 @@ export default function App() {
             <p className="by">by Sachin · 2026</p>
 
             {/* Search */}
-            <Search />
+            <Search admin={admin} />
 
             {/* Desktop icons grid */}
             <nav className="icons" aria-label="Sections">
@@ -465,7 +485,16 @@ export default function App() {
           title={muted ? 'Sound Muted (Click to enable)' : 'Sound Enabled (Click to mute)'}
           aria-label={muted ? 'Enable sound' : 'Mute sound'}
         >
-          {muted ? '🔇' : '🔊'}
+          {muted ? 'SFX: OFF' : 'SFX: ON'}
+        </button>
+
+        {/* Mood / Wallpaper Preset Cycler */}
+        <button
+          className="taskbar-tool-btn mood-btn"
+          onClick={cycleWallpaper}
+          title={`Mood Wallpaper: ${wallpaper.toUpperCase()} (Click to cycle or right-click desktop)`}
+        >
+          MOOD: {wallpaper.toUpperCase()}
         </button>
 
         {/* CRT Mode Cycler */}

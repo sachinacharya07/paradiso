@@ -1,6 +1,6 @@
 import { db } from '../../firebase';
 import { doc, deleteDoc } from 'firebase/firestore';
-import { md, formatDate } from '../../constants';
+import { md, formatDate, normalizeHttpUrl } from '../../constants';
 import { useToast } from '../Toast';
 
 /**
@@ -10,16 +10,17 @@ import { useToast } from '../Toast';
 export default function RolodexFind({ r, admin = false, onEdit, reload, index = 0 }) {
   const toast = useToast();
   const dateStr = formatDate(r.date);
-  const linkUrl = r.extra || '';
+  const rawUrl = r.extra || '';
+  const linkUrl = normalizeHttpUrl(rawUrl);
 
   // Extract clean hostname for domain pill
   let domain = '';
   try {
     if (linkUrl) {
-      domain = new URL(linkUrl.startsWith('http') ? linkUrl : `https://${linkUrl}`).hostname.replace('www.', '');
+      domain = new URL(linkUrl).hostname.replace('www.', '');
     }
   } catch {
-    domain = linkUrl;
+    domain = rawUrl;
   }
 
   const handleDelete = async () => {

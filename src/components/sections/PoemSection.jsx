@@ -118,6 +118,7 @@ export default function PoemSection({ items, admin = false, onEdit, reload }) {
               onEdit={onEdit}
               reload={reload}
               index={i}
+              globalFont={globalFont}
             />
           ))
         )}

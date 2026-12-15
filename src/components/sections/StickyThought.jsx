@@ -12,9 +12,17 @@ export default function StickyThought({ r, admin = false, onEdit, reload, index 
   const toast = useToast();
   const dateStr = formatDate(r.date);
 
-  // Palette of subtle pastel tints based on index
-  const tints = ['sticky-cream', 'sticky-rose', 'sticky-sage', 'sticky-sky'];
-  const tintClass = tints[index % tints.length];
+  // Map saved color choice (yellow/pink/mint/lavender/blue) or fall back to index cycle
+  const colorMap = {
+    yellow: 'sticky-cream',
+    pink: 'sticky-rose',
+    mint: 'sticky-sage',
+    lavender: 'sticky-lavender',
+    blue: 'sticky-sky',
+  };
+  const tints = ['sticky-cream', 'sticky-rose', 'sticky-sage', 'sticky-lavender', 'sticky-sky'];
+  const extraColor = String(r.extra || '').trim().toLowerCase();
+  const tintClass = colorMap[extraColor] || tints[index % tints.length];
   // Slight alternating tilt
   const tilts = [-1.2, 0.8, -0.6, 1.4, -0.9, 0.5];
   const tiltDeg = tilts[index % tilts.length];
@@ -24,7 +32,7 @@ export default function StickyThought({ r, admin = false, onEdit, reload, index 
     try {
       await deleteDoc(doc(db, 'entries', r.id));
       toast('Thought deleted', 'success');
-      reload();
+      reload?.();
     } catch (err) {
       toast('Failed to delete: ' + err.message, 'error');
     }

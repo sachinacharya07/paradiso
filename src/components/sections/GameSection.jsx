@@ -47,11 +47,14 @@ export default function GameSection({ items, admin = false, onEdit, reload }) {
 
     // Sort
     if (sortBy === 'score') {
-      list.sort((a, b) => {
-        const aScore = parseFloat(parseGameMeta(a.extra).score) || 0;
-        const bScore = parseFloat(parseGameMeta(b.extra).score) || 0;
-        return bScore - aScore;
-      });
+      const toTen = (extra) => {
+        const raw = String(parseGameMeta(extra).score || '');
+        const m = raw.match(/(\d+(?:\.\d+)?)\s*\/\s*(\d+)/);
+        if (m) return (parseFloat(m[1]) / (parseFloat(m[2]) || 10)) * 10;
+        const single = parseFloat(raw);
+        return !isNaN(single) ? (single <= 5 ? single * 2 : single) : 0;
+      };
+      list.sort((a, b) => toTen(b.extra) - toTen(a.extra));
     } else if (sortBy === 'platform') {
       list.sort((a, b) => parseGameMeta(a.extra).platform.localeCompare(parseGameMeta(b.extra).platform));
     } else if (sortBy === 'title') {

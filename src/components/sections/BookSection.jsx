@@ -3,6 +3,19 @@ import BookCard, { parseBookMeta } from './BookCard';
 import SectionIcon from '../SectionIcon';
 import { playPaperTear, playBeep } from '../../utils/sound';
 
+function parseRatingOutOfFive(meta) {
+  const frac = String(meta.rating || '').match(/(\d+(?:\.\d+)?)\s*\/\s*(\d+)/);
+  if (frac) {
+    const val = parseFloat(frac[1]);
+    const max = parseFloat(frac[2]) || 5;
+    return (val / max) * 5;
+  }
+  const single = parseFloat(meta.rating);
+  if (!isNaN(single)) return single > 5 ? single / 2 : single;
+  const starCount = (String(meta.stars || '').match(/★/g) || []).length;
+  return starCount;
+}
+
 export default function BookSection({ items, admin = false, onEdit, reload }) {
   const [statusFilter, setStatusFilter] = useState('all'); // 'all', 'finished', 'reading', 'tbr', '5star'
   const [sortBy, setSortBy] = useState('newest'); // 'newest', 'rating', 'author', 'title'
@@ -12,15 +25,17 @@ export default function BookSection({ items, admin = false, onEdit, reload }) {
   const stats = useMemo(() => {
     let finished = 0;
     let reading = 0;
+    let tbr = 0;
     let fiveStar = 0;
     items.forEach((item) => {
       const meta = parseBookMeta(item.extra);
       const st = meta.status.toLowerCase();
       if (st.includes('finish')) finished++;
       if (st.includes('reading')) reading++;
-      if (meta.rating.includes('5') || meta.stars.includes('★★★★★')) fiveStar++;
+      if (st.includes('want')) tbr++;
+      if (parseRatingOutOfFive(meta) >= 4.8) fiveStar++;
     });
-    return { total: items.length, finished, reading, fiveStar };
+    return { total: items.length, finished, reading, tbr, fiveStar };
   }, [items]);
 
   const filteredAndSorted = useMemo(() => {
@@ -47,18 +62,15 @@ export default function BookSection({ items, admin = false, onEdit, reload }) {
     } else if (statusFilter === 'tbr') {
       list = list.filter((b) => parseBookMeta(b.extra).status.toLowerCase().includes('want'));
     } else if (statusFilter === '5star') {
-      list = list.filter((b) => {
-        const meta = parseBookMeta(b.extra);
-        return meta.rating.includes('5') || meta.stars.includes('★★★★★');
-      });
+      list = list.filter((b) => parseRatingOutOfFive(parseBookMeta(b.extra)) >= 4.8);
     }
 
     // Sort
     if (sortBy === 'rating') {
       list.sort((a, b) => {
-        const aMeta = parseBookMeta(a.extra);
-        const bMeta = parseBookMeta(b.extra);
-        return (parseFloat(bMeta.rating) || 0) - (parseFloat(aMeta.rating) || 0);
+        const aScore = parseRatingOutOfFive(parseBookMeta(a.extra));
+        const bScore = parseRatingOutOfFive(parseBookMeta(b.extra));
+        return bScore - aScore;
       });
     } else if (sortBy === 'author') {
       list.sort((a, b) => parseBookMeta(a.extra).author.localeCompare(parseBookMeta(b.extra).author));
@@ -134,6 +146,17 @@ export default function BookSection({ items, admin = false, onEdit, reload }) {
           >
             ⏳ READING ({stats.reading})
           </button>
+          {stats.tbr > 0 && (
+            <button
+              className={`filter-btn ${statusFilter === 'tbr' ? 'active' : ''}`}
+              onClick={() => {
+                playPaperTear();
+                setStatusFilter('tbr');
+              }}
+            >
+              🔖 WANT TO READ ({stats.tbr})
+            </button>
+          )}
           <button
             className={`filter-btn ${statusFilter === '5star' ? 'active' : ''}`}
             onClick={() => {

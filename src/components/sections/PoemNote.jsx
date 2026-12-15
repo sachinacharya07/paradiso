@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { db } from '../../firebase';
 import { doc, deleteDoc } from 'firebase/firestore';
 import { md, formatDate } from '../../constants';
@@ -10,8 +10,15 @@ import { playBeep } from '../../utils/sound';
  * Left-aligned classic typewriter aesthetic with faint lined-paper styling,
  * margin date stamp, and Font Switcher [Aa Typewriter | Aa Serif].
  */
-export default function PoemNote({ r, admin = false, onEdit, reload, index = 0 }) {
-  const [fontMode, setFontMode] = useState('typewriter'); // 'typewriter' or 'serif'
+export default function PoemNote({ r, admin = false, onEdit, reload, index = 0, globalFont }) {
+  const [fontMode, setFontMode] = useState(globalFont || 'typewriter'); // 'typewriter' or 'serif'
+
+  useEffect(() => {
+    if (globalFont) {
+      setFontMode(globalFont);
+    }
+  }, [globalFont]);
+
   const toast = useToast();
   const dateStr = formatDate(r.date);
 
@@ -20,7 +27,7 @@ export default function PoemNote({ r, admin = false, onEdit, reload, index = 0 }
     try {
       await deleteDoc(doc(db, 'entries', r.id));
       toast('Poem deleted', 'success');
-      reload();
+      reload?.();
     } catch (err) {
       toast('Failed to delete: ' + err.message, 'error');
     }

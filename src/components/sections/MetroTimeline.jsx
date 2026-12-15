@@ -38,10 +38,16 @@ export default function MetroTimeline({ items, admin = false, onEdit, reload }) 
   const trackRef = useRef(null);
   const toast = useToast();
 
-  // Extract sorted years for stations
+  // Filter items by line
+  const filteredItems = useMemo(() => {
+    if (activeLine === 'all') return items;
+    return items.filter((r) => getStationLine(r).id === activeLine);
+  }, [items, activeLine]);
+
+  // Extract sorted years for visible stations
   const years = useMemo(() => {
     const set = new Set();
-    items.forEach((r) => {
+    filteredItems.forEach((r) => {
       const match = String(r.extra || '').match(/\b(19\d\d|20\d\d)\b/);
       if (match) set.add(match[1]);
       const d = formatDate(r.date);
@@ -49,17 +55,11 @@ export default function MetroTimeline({ items, admin = false, onEdit, reload }) 
       if (dMatch) set.add(dMatch[1]);
     });
     return Array.from(set).sort();
-  }, [items]);
-
-  // Filter items by line
-  const filteredItems = useMemo(() => {
-    if (activeLine === 'all') return items;
-    return items.filter((r) => getStationLine(r).id === activeLine);
-  }, [items, activeLine]);
+  }, [filteredItems]);
 
   const handleJumpToYear = (yr) => {
     playSubwayChime();
-    const el = document.getElementById(`metro-station-yr-${yr}`);
+    const el = document.querySelector(`[data-year="${yr}"]`);
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
     }
@@ -259,14 +259,14 @@ export default function MetroTimeline({ items, admin = false, onEdit, reload }) 
               const line = getStationLine(r);
               const dateStr = r.extra || formatDate(r.date);
               const isAlt = i % 2 === 1;
-              const yearMatch = String(dateStr).match(/\b(19\d\d|20\d\d)\b/);
-              const yrId = yearMatch ? `metro-station-yr-${yearMatch[1]}` : undefined;
+              const yearMatch = String(dateStr).match(/\b(19\d\d|20\d\d)\b/) || String(formatDate(r.date)).match(/\b(19\d\d|20\d\d)\b/);
               const isSelected = activeStationId === r.id;
 
               return (
                 <div
                   key={r.id}
-                  id={yrId || `station-${r.id}`}
+                  id={`station-${r.id}`}
+                  data-year={yearMatch ? yearMatch[1] : undefined}
                   className={`metro-station ${isAlt ? 'station-down' : 'station-up'} ${isSelected ? 'highlight-station' : ''}`}
                   style={{ '--line-color': line.color }}
                 >
@@ -345,14 +345,15 @@ export default function MetroTimeline({ items, admin = false, onEdit, reload }) 
           {filteredItems.map((r, i) => {
             const line = getStationLine(r);
             const dateStr = r.extra || formatDate(r.date);
-            const yearMatch = String(dateStr).match(/\b(19\d\d|20\d\d)\b/);
-            const yrId = yearMatch ? `metro-station-yr-${yearMatch[1]}` : undefined;
+            const yearMatch = String(dateStr).match(/\b(19\d\d|20\d\d)\b/) || String(formatDate(r.date)).match(/\b(19\d\d|20\d\d)\b/);
+            const isSelected = activeStationId === r.id;
 
             return (
               <div
                 key={r.id}
-                id={yrId || `station-${r.id}`}
-                className="vertical-station-row"
+                id={`station-${r.id}`}
+                data-year={yearMatch ? yearMatch[1] : undefined}
+                className={`vertical-station-row ${isSelected ? 'highlight-station' : ''}`}
                 style={{ '--line-color': line.color }}
               >
                 {/* Pole & Station Node */}

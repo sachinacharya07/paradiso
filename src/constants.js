@@ -115,20 +115,39 @@ marked.use({
       const text = typeof arg1 === 'object' ? arg1.text : textArg;
 
       if (!href) return text || '';
+      const trimmedHref = String(href).trim();
+      const isSafeUrl = /^(https?:\/\/|mailto:|#|\/)/i.test(trimmedHref);
+      if (!isSafeUrl) return text || '';
 
       // Auto-embed YouTube
-      const ytMatch = href.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
-      if (ytMatch && (text === href || !text)) {
+      const ytMatch = trimmedHref.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      if (ytMatch && (text === trimmedHref || !text)) {
         return `<div class="retro-media-embed youtube-embed"><iframe src="https://www.youtube-nocookie.com/embed/${ytMatch[1]}" frameborder="0" allowfullscreen loading="lazy" title="YouTube video"></iframe></div>`;
       }
 
       // Auto-embed Spotify
-      const spMatch = href.match(/open\.spotify\.com\/(track|album|playlist)\/([a-zA-Z0-9]+)/);
-      if (spMatch && (text === href || !text)) {
+      const spMatch = trimmedHref.match(/open\.spotify\.com\/(track|album|playlist)\/([a-zA-Z0-9]+)/);
+      if (spMatch && (text === trimmedHref || !text)) {
         return `<div class="retro-media-embed spotify-embed"><iframe src="https://open.spotify.com/embed/${spMatch[1]}/${spMatch[2]}" width="100%" height="152" frameborder="0" allow="encrypted-media" loading="lazy" title="Spotify audio"></iframe></div>`;
       }
 
-      return `<a href="${href}"${title ? ` title="${title}"` : ''} target="_blank" rel="noopener noreferrer">${text}</a>`;
+      const safeHref = trimmedHref.replace(/"/g, '&quot;');
+      const safeTitle = title ? String(title).replace(/"/g, '&quot;') : '';
+      return `<a href="${safeHref}"${safeTitle ? ` title="${safeTitle}"` : ''} target="_blank" rel="noopener noreferrer">${text}</a>`;
+    },
+    image(arg1, titleArg, textArg) {
+      const href = typeof arg1 === 'object' ? arg1.href : arg1;
+      const title = typeof arg1 === 'object' ? arg1.title : titleArg;
+      const text = typeof arg1 === 'object' ? arg1.text : textArg;
+
+      if (!href) return '';
+      const trimmedHref = String(href).trim();
+      if (!/^(https?:\/\/|\/)/i.test(trimmedHref)) return '';
+
+      const safeHref = trimmedHref.replace(/"/g, '&quot;');
+      const safeAlt = (text || '').replace(/"/g, '&quot;');
+      const safeTitle = title ? String(title).replace(/"/g, '&quot;') : '';
+      return `<img src="${safeHref}" alt="${safeAlt}"${safeTitle ? ` title="${safeTitle}"` : ''} loading="lazy" />`;
     },
   },
 });
@@ -137,17 +156,27 @@ export function md(t) {
   return { __html: marked.parse(t || '') };
 }
 
+export function normalizeHttpUrl(raw) {
+  if (!raw) return '';
+  const trimmed = String(raw).trim();
+  if (/^https?:\/\//i.test(trimmed)) return trimmed;
+  if (/^(javascript|data|vbscript):/i.test(trimmed)) return '';
+  return `https://${trimmed}`;
+}
+
 export function formatDate(date) {
   if (!date) return '';
   try {
+    let d = null;
     if (typeof date.toDate === 'function') {
-      return date.toDate().toLocaleDateString();
+      d = date.toDate();
+    } else if (date instanceof Date) {
+      d = date;
+    } else if (typeof date === 'string' || typeof date === 'number') {
+      d = new Date(date);
     }
-    if (date instanceof Date) {
-      return date.toLocaleDateString();
-    }
-    if (typeof date === 'string' || typeof date === 'number') {
-      return new Date(date).toLocaleDateString();
+    if (d && !isNaN(d.getTime())) {
+      return d.toLocaleDateString();
     }
   } catch {
     // fall through

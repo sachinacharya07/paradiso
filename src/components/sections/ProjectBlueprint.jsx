@@ -1,6 +1,6 @@
 import { db } from '../../firebase';
 import { doc, deleteDoc } from 'firebase/firestore';
-import { md } from '../../constants';
+import { md, normalizeHttpUrl } from '../../constants';
 import { useToast } from '../Toast';
 
 /**
@@ -17,8 +17,8 @@ export default function ProjectBlueprint({ r, admin = false, onEdit, reload, ind
 
   extraStr.split('·').forEach(item => {
     const trimmed = item.trim();
-    if (trimmed.startsWith('http')) {
-      linkUrl = trimmed;
+    if (/^(https?:\/\/|www\.)/i.test(trimmed)) {
+      linkUrl = normalizeHttpUrl(trimmed);
     } else if (trimmed) {
       tags.push(trimmed);
     }

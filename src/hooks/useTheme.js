@@ -1,11 +1,10 @@
 import { useState, useEffect, useCallback } from 'react';
 
-const STORAGE_KEY = 'paradiso-theme';
+const STORAGE_KEY = 'paradiso-theme-v2';
 
 /**
  * Hook to manage light/dark theme.
- * Persists preference in localStorage.
- * Returns [theme, toggleTheme] where theme is 'light' | 'dark'.
+ * Defaults to 'dark' (Wong Kar-wai Midnight Cinema), toggleable to 'light' (Aged Zine Paper).
  */
 export function useTheme() {
   const [theme, setTheme] = useState(() => {
@@ -15,11 +14,7 @@ export function useTheme() {
     } catch {
       // localStorage not available
     }
-    // Check system preference
-    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-      return 'dark';
-    }
-    return 'light';
+    return 'dark';
   });
 
   useEffect(() => {

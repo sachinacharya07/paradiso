@@ -4,43 +4,47 @@
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   CSS Variables — Light Mode (default)
+   CSS Variables — Aged Zine Paper / Rainy Morning (Light)
    -------------------------------------------------------------------------- */
 :root {
-  --bg: #8f8aa6;
-  --bg2: #a9bfc4;
-  --paper: #efe7dc;
-  --ink: #2f2b38;
-  --rose: #c9a6b4;
-  --sage: #a8bfa9;
-  --sky: #a9bfd1;
-  --accent: #d9a0a8;
-  --neon-rose: #e8789a;
-  --neon-sky: #6bc5d4;
-  --card-border: #2f2b3820;
-  --input-bg: #fff8;
-  --overlay: #0006;
-  --shadow: var(--ink);
+  --bg: #8c9398;
+  --bg2: #a5abad;
+  --paper: #f1ece1;
+  --ink: #232024;
+  --rose: #b89894;
+  --sage: #8da191;
+  --sky: #9eb0b8;
+  --accent: #c4885a;
+  --neon-rose: #a83c3b;
+  --neon-sky: #376b6d;
+  --card-border: #23202424;
+  --input-bg: #e7e0d2;
+  --overlay: #0c1014b3;
+  --shadow: #18161a;
+  --chrome: #c4c0b6;
+  --chrome-ink: #1e1d20;
 }
 
 /* --------------------------------------------------------------------------
-   CSS Variables — Dark Mode
+   CSS Variables — Wong Kar-wai Midnight Cinema (Default Dark)
    -------------------------------------------------------------------------- */
 [data-theme="dark"] {
-  --bg: #1a1826;
-  --bg2: #1e2a2f;
-  --paper: #2a2636;
-  --ink: #d8d2e0;
-  --rose: #6b4f5a;
-  --sage: #4a5f4b;
-  --sky: #3d5a6a;
-  --accent: #8a5a6a;
-  --neon-rose: #c45a78;
-  --neon-sky: #4a9aaa;
-  --card-border: #d8d2e020;
-  --input-bg: #3a364488;
-  --overlay: #000a;
-  --shadow: #0008;
+  --bg: #11161b;
+  --bg2: #172026;
+  --paper: #191f24;
+  --ink: #e8e0d2;
+  --rose: #8f3f3e;
+  --sage: #587568;
+  --sky: #334852;
+  --accent: #c88a4b;
+  --neon-rose: #cc5250;
+  --neon-sky: #e0a458;
+  --card-border: #e8e0d224;
+  --input-bg: #21282f;
+  --overlay: #05080bcc;
+  --shadow: #06090c;
+  --chrome: #263138;
+  --chrome-ink: #e8e0d2;
 }
 
 /* --------------------------------------------------------------------------
@@ -52,18 +56,18 @@
 
 body {
   margin: 0;
-  font: 16px/1.6 'Space Mono', 'Noto Sans Devanagari', 'Noto Sans Bengali', monospace;
+  font: 15.5px/1.75 'Courier Prime', 'Noto Sans Devanagari', 'Noto Sans Bengali', monospace;
   color: var(--ink);
   background: linear-gradient(160deg, var(--bg), var(--bg2));
   min-height: 100vh;
 }
 
 /* --------------------------------------------------------------------------
-   Layout
+   Layout — Spacious, Never Compact
    -------------------------------------------------------------------------- */
 .desk {
-  padding: 16px 14px 70px;
-  max-width: 900px;
+  padding: 28px 20px 92px;
+  max-width: 960px;
   margin: auto;
 }
 
@@ -167,7 +171,7 @@ h1 {
   background: var(--neon-rose);
   color: #fff;
   font-size: 10px;
-  font-family: 'Space Mono', monospace;
+  font-family: 'Courier Prime', monospace;
   min-width: 16px;
   height: 16px;
   line-height: 16px;
@@ -216,7 +220,7 @@ h1 {
   padding: 14px;
   max-height: 75vh;
   overflow: auto;
-  font-family: 'Space Mono', 'Noto Sans Devanagari', 'Noto Sans Bengali', monospace;
+  font-family: 'Courier Prime', 'Noto Sans Devanagari', 'Noto Sans Bengali', monospace;
 }
 
 /* --------------------------------------------------------------------------
@@ -242,7 +246,7 @@ h1 {
 }
 
 .card small {
-  font-family: 'Space Mono', monospace;
+  font-family: 'Courier Prime', monospace;
   font-size: 12px;
   letter-spacing: 1px;
   text-transform: uppercase;
@@ -295,7 +299,7 @@ h1 {
    -------------------------------------------------------------------------- */
 .md {
   white-space: normal;
-  font-family: 'Space Mono', 'Noto Sans Devanagari', 'Noto Sans Bengali', monospace;
+  font-family: 'Courier Prime', 'Noto Sans Devanagari', 'Noto Sans Bengali', monospace;
   line-height: 1.7;
   max-width: 640px;
   margin: 0 auto;
@@ -762,7 +766,7 @@ select:focus-visible {
   border: 2px solid var(--ink);
   box-shadow: 4px 4px var(--shadow);
   padding: 10px 16px;
-  font-family: 'Space Mono', monospace;
+  font-family: 'Courier Prime', monospace;
   font-size: 14px;
   display: flex;
   align-items: center;
@@ -1410,7 +1414,7 @@ select:focus-visible {
 .poem-date-stamp {
   writing-mode: vertical-rl;
   transform: rotate(180deg);
-  font-family: 'Space Mono', monospace;
+  font-family: 'Courier Prime', monospace;
   font-size: 11px;
   opacity: 0.5;
   letter-spacing: 1px;
@@ -1445,7 +1449,7 @@ select:focus-visible {
 }
 
 .poem-verses {
-  font-family: 'Space Mono', 'Noto Sans Devanagari', 'Noto Sans Bengali', serif;
+  font-family: 'Courier Prime', 'Noto Sans Devanagari', 'Noto Sans Bengali', serif;
   font-size: 15px;
   line-height: 28px;
   white-space: pre-wrap;
@@ -1523,7 +1527,7 @@ select:focus-visible {
 }
 
 .bucket-stamp {
-  font-family: 'Space Mono', monospace;
+  font-family: 'Courier Prime', monospace;
   font-size: 11px;
   padding: 2px 8px;
   border-radius: 2px;
@@ -2157,7 +2161,7 @@ select:focus-visible {
   background: var(--input-bg);
   border: 1px solid var(--ink);
   padding: 2px 6px;
-  font-family: 'Space Mono', monospace;
+  font-family: 'Courier Prime', monospace;
   font-size: 11px;
   border-radius: 2px;
 }
@@ -2230,7 +2234,7 @@ select:focus-visible {
 }
 
 .id-class {
-  font-family: 'Space Mono', monospace;
+  font-family: 'Courier Prime', monospace;
   font-size: 10px;
   opacity: 0.6;
 }
@@ -2309,7 +2313,7 @@ select:focus-visible {
   align-items: center;
   flex-wrap: wrap;
   gap: 6px;
-  font-family: 'Space Mono', monospace;
+  font-family: 'Courier Prime', monospace;
   font-size: 11px;
   letter-spacing: 1px;
   text-transform: uppercase;
@@ -2377,91 +2381,119 @@ select:focus-visible {
 /* --------------------------------------------------------------------------
    Desktop Wallpaper Themes
    -------------------------------------------------------------------------- */
-[data-wallpaper="teal"] body {
-  background: #008080 !important;
+[data-wallpaper="midnight"] body {
+  background-color: #11161b !important;
+  background-image:
+    radial-gradient(circle at 18% 22%, rgba(224, 164, 88, 0.09) 0%, transparent 42%),
+    radial-gradient(circle at 82% 76%, rgba(184, 74, 72, 0.1) 0%, transparent 45%),
+    repeating-linear-gradient(
+      115deg,
+      rgba(232, 224, 210, 0.018) 0px,
+      rgba(232, 224, 210, 0.018) 1px,
+      transparent 1px,
+      transparent 28px
+    ),
+    linear-gradient(165deg, #10161b 0%, #162127 55%, #121519 100%) !important;
 }
 
-[data-wallpaper="cyberpunk"] body {
-  background: #100b21 !important;
-  background-image: 
-    linear-gradient(rgba(107, 197, 212, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(107, 197, 212, 0.08) 1px, transparent 1px) !important;
-  background-size: 28px 28px !important;
+[data-wallpaper="rainydusk"] body {
+  background-color: #252b34 !important;
+  background-image:
+    radial-gradient(circle at 25% 20%, rgba(200, 138, 75, 0.1) 0%, transparent 45%),
+    repeating-linear-gradient(
+      110deg,
+      rgba(255, 255, 255, 0.025) 0 1px,
+      transparent 1px 22px
+    ),
+    linear-gradient(160deg, #212830 0%, #312c36 100%) !important;
+}
+
+[data-wallpaper="teal"] body {
+  background: #006e6e !important;
 }
 
 [data-wallpaper="parchment"] body {
-  background: #efe7dc !important;
-  background-image: radial-gradient(#2f2b3811 1px, transparent 1px) !important;
-  background-size: 16px 16px !important;
-}
-
-[data-wallpaper="sunset"] body {
-  background: linear-gradient(160deg, #8f8aa6, #a9bfc4) !important;
+  background: #ebe4d5 !important;
+  background-image: radial-gradient(#23202414 1px, transparent 1px) !important;
+  background-size: 18px 18px !important;
 }
 
 [data-wallpaper="sakura"] body {
-  background: linear-gradient(135deg, #fce4ec 0%, #f3e5f5 50%, #e8eaf6 100%) !important;
-  background-image: 
-    radial-gradient(#d81b6015 1.5px, transparent 1.5px),
-    linear-gradient(135deg, #fce4ec 0%, #f3e5f5 50%, #e8eaf6 100%) !important;
-  background-size: 24px 24px, 100% 100% !important;
+  background: #2b2029 !important;
+  background-image:
+    radial-gradient(rgba(218, 132, 152, 0.11) 1.5px, transparent 1.5px),
+    linear-gradient(145deg, #231922 0%, #3a2936 100%) !important;
+  background-size: 28px 28px, 100% 100% !important;
 }
 
 [data-wallpaper="matrix"] body {
-  background: #0f380f !important;
-  background-image: 
-    linear-gradient(rgba(139, 172, 15, 0.12) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(139, 172, 15, 0.12) 1px, transparent 1px) !important;
-  background-size: 16px 16px !important;
+  background: #0f2814 !important;
+  background-image:
+    linear-gradient(rgba(139, 172, 15, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139, 172, 15, 0.09) 1px, transparent 1px) !important;
+  background-size: 18px 18px !important;
 }
 
 [data-wallpaper="synthwave"] body {
-  background: #190e2e !important;
-  background-image: 
-    linear-gradient(rgba(255, 0, 127, 0.15) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 240, 255, 0.15) 1px, transparent 1px) !important;
-  background-size: 32px 32px !important;
+  background: #1a1118 !important;
+  background-image:
+    linear-gradient(rgba(204, 82, 80, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(224, 164, 88, 0.1) 1px, transparent 1px) !important;
+  background-size: 36px 36px !important;
 }
 
 [data-wallpaper="macos"] body {
-  background: #d4d0c8 !important;
+  background: #c8c4bc !important;
   background-image: repeating-linear-gradient(
     0deg,
-    #c0beb8,
-    #c0beb8 1px,
-    #d4d0c8 1px,
-    #d4d0c8 3px
+    #b8b4ac,
+    #b8b4ac 1px,
+    #c8c4bc 1px,
+    #c8c4bc 3px
   ) !important;
 }
 
-/* Light wallpaper contrast fixes (Parchment, Sakura, Classic Mac OS) */
+/* Desktop title & icon label contrast across all wallpapers */
+[data-wallpaper="midnight"] .home-view h1,
+[data-wallpaper="rainydusk"] .home-view h1,
+[data-wallpaper="sakura"] .home-view h1 {
+  color: #efe7d8 !important;
+  text-shadow: 3px 3px #8f3f3e;
+}
+
+[data-wallpaper="midnight"] .home-view .by,
+[data-wallpaper="midnight"] .ico,
+[data-wallpaper="rainydusk"] .home-view .by,
+[data-wallpaper="rainydusk"] .ico,
+[data-wallpaper="sakura"] .home-view .by,
+[data-wallpaper="sakura"] .ico {
+  color: #e8e0d2 !important;
+}
+
+/* Light wallpaper contrast fixes (Parchment, Classic System 7) */
 [data-wallpaper="parchment"] .home-view h1,
-[data-wallpaper="sakura"] .home-view h1,
 [data-wallpaper="macos"] .home-view h1 {
-  color: #2f2b38 !important;
+  color: #232024 !important;
   text-shadow: 3px 3px var(--rose);
 }
 
 [data-wallpaper="parchment"] .home-view .by,
-[data-wallpaper="sakura"] .home-view .by,
 [data-wallpaper="macos"] .home-view .by {
-  color: #4a4356 !important;
+  color: #464048 !important;
 }
 
 [data-wallpaper="parchment"] .ico,
-[data-wallpaper="sakura"] .ico,
 [data-wallpaper="macos"] .ico {
-  color: #2f2b38 !important;
+  color: #232024 !important;
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
 }
 
 [data-wallpaper="parchment"] .ico:hover,
-[data-wallpaper="sakura"] .ico:hover,
 [data-wallpaper="macos"] .ico:hover {
-  background: rgba(47, 43, 56, 0.08);
+  background: rgba(35, 32, 36, 0.08);
 }
 
-/* Matrix / Game Boy green wallpaper phosphor desktop accents */
+/* Matrix / CRT phosphor desktop accents */
 [data-wallpaper="matrix"] .home-view h1,
 [data-wallpaper="matrix"] .home-view .by,
 [data-wallpaper="matrix"] .ico {
@@ -2472,15 +2504,15 @@ select:focus-visible {
   text-shadow: 3px 3px #306230;
 }
 
-/* Synthwave desktop title accents */
+/* Crimson Horizon desktop accents */
 [data-wallpaper="synthwave"] .home-view h1 {
-  color: #ff71ce !important;
-  text-shadow: 3px 3px #01cdfe;
+  color: #e0a458 !important;
+  text-shadow: 3px 3px #8f3f3e;
 }
 
 [data-wallpaper="synthwave"] .home-view .by,
 [data-wallpaper="synthwave"] .ico {
-  color: #b967ff !important;
+  color: #e8d5cc !important;
 }
 
 /* --------------------------------------------------------------------------
@@ -2526,7 +2558,8 @@ select:focus-visible {
 .context-bar {
   font-size: 14px;
   padding: 2px 8px;
-  background: linear-gradient(90deg, var(--rose), var(--sky));
+  background: var(--chrome);
+  color: var(--chrome-ink);
   border-bottom: 1px solid var(--ink);
   min-height: auto;
 }
@@ -2665,16 +2698,18 @@ select:focus-visible {
   background: var(--sage);
 }
 
-.font-serif {
-  font-family: Georgia, 'Times New Roman', serif !important;
-  font-style: italic;
-  font-size: 17px !important;
-  line-height: 1.9 !important;
+.poem-section-wrap.font-serif .poem-verses,
+.poem-verses.font-serif {
+  font-family: 'Newsreader', Georgia, 'Times New Roman', serif !important;
+  font-style: normal;
+  font-size: 18px !important;
+  line-height: 1.85 !important;
 }
 
-.font-typewriter {
-  font-family: 'Space Mono', monospace !important;
-  font-size: 15px !important;
+.poem-section-wrap.font-typewriter .poem-verses,
+.poem-verses.font-typewriter {
+  font-family: 'Courier Prime', 'Courier New', monospace !important;
+  font-size: 15.5px !important;
 }
 
 /* --------------------------------------------------------------------------
@@ -2784,7 +2819,7 @@ select:focus-visible {
 }
 
 .guestbook-meta-badge {
-  font-family: 'Space Mono', monospace;
+  font-family: 'Courier Prime', monospace;
   font-size: 10px;
   letter-spacing: 1px;
   padding: 1px 6px;
@@ -2846,7 +2881,7 @@ select:focus-visible {
   display: inline-block;
   background: #e5a93c;
   color: #000;
-  font-family: 'Space Mono', monospace;
+  font-family: 'Courier Prime', monospace;
   font-size: 10px;
   font-weight: bold;
   padding: 2px 6px;
@@ -2950,7 +2985,7 @@ select:focus-visible {
    System Specs Modal (Windows 95 style)
    -------------------------------------------------------------------------- */
 .system-specs-body {
-  font-family: 'Space Mono', monospace;
+  font-family: 'Courier Prime', monospace;
   font-size: 13px;
   line-height: 1.6;
 }
@@ -3209,17 +3244,17 @@ select:focus-visible {
 }
 
 .writer-stats {
-  font-family: 'Space Mono', monospace;
+  font-family: 'Courier Prime', monospace;
   font-size: 11px;
   opacity: 0.6;
 }
 
 .writer-textarea {
   min-height: 220px;
-  font-family: 'Space Mono', 'Noto Sans Devanagari', 'Noto Sans Bengali', monospace;
+  font-family: 'Courier Prime', 'Noto Sans Devanagari', 'Noto Sans Bengali', monospace;
   font-size: 15px;
-  line-height: 1.6;
-  padding: 10px 12px;
+  line-height: 1.75;
+  padding: 12px 14px;
   background: var(--input-bg);
   border: 2px solid var(--ink);
 }
@@ -3280,7 +3315,8 @@ select:focus-visible {
 }
 
 .writer-preview-header {
-  background: linear-gradient(90deg, var(--rose), var(--sky));
+  background: var(--chrome);
+  color: var(--chrome-ink);
   border-bottom: 2px solid var(--ink);
   padding: 4px 10px;
   display: flex;
@@ -5141,4 +5177,565 @@ select:focus-visible {
   margin-bottom: 8px;
   padding-bottom: 6px;
   border-bottom: 1px dashed var(--neon-rose);
+}
+
+
+/* ==========================================================================
+   SACHIN ARTISTIC PERSONA — WONG KAR-WAI MIDNIGHT + INDIE ZINE + WIN95 CHROME
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Spacious Desktop, Classic 90s Win95 Shell & Literary Typography
+   -------------------------------------------------------------------------- */
+.home-view {
+  padding-top: 10px;
+}
+
+.icons {
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 16px 12px;
+  margin-bottom: 28px;
+}
+
+.ico > span:first-child {
+  border-radius: 0;
+  box-shadow:
+    inset 1px 1px rgba(255, 255, 255, 0.25),
+    inset -1px -1px rgba(0, 0, 0, 0.25),
+    3px 3px var(--shadow);
+}
+
+[data-theme="dark"] .ico > span:first-child {
+  background: #1f272e;
+  color: #e8e0d2;
+  border-color: #3a4650;
+}
+
+[data-theme="dark"] .ico > span:first-child svg {
+  stroke: #e8e0d2;
+}
+
+[data-theme="dark"] .ico:hover > span:first-child {
+  border-color: var(--accent);
+  box-shadow: 3px 3px var(--rose);
+}
+
+[data-theme="dark"] .ico:hover > span:first-child svg {
+  stroke: var(--accent);
+}
+
+.badge {
+  border-radius: 1px;
+  background: var(--rose);
+  color: #fff;
+  font-family: 'Courier Prime', monospace;
+}
+
+/* Classic Win95 / Filmroom Beveled Window Chrome */
+.win {
+  border-radius: 0;
+  box-shadow: 6px 6px var(--shadow);
+}
+
+.bar {
+  background: var(--chrome);
+  color: var(--chrome-ink);
+  border-bottom: 2px solid var(--ink);
+  box-shadow:
+    inset 1px 1px rgba(255, 255, 255, 0.22),
+    inset -1px -1px rgba(0, 0, 0, 0.35);
+  padding: 5px 12px;
+  letter-spacing: 0.8px;
+}
+
+.bar a {
+  color: var(--chrome-ink);
+}
+
+/* Spacious, uncramped window reading interior */
+.body {
+  padding: 24px 28px;
+  max-height: 78vh;
+  font-family: 'Courier Prime', 'Noto Sans Devanagari', 'Noto Sans Bengali', monospace;
+}
+
+.md {
+  font-family: 'Courier Prime', 'Noto Sans Devanagari', 'Noto Sans Bengali', monospace;
+  font-size: 15.5px;
+  line-height: 1.85;
+  max-width: 68ch;
+}
+
+.md blockquote {
+  font-family: 'Newsreader', Georgia, serif;
+  font-style: italic;
+  font-size: 17.5px;
+  line-height: 1.75;
+  border-left: 2px solid var(--accent);
+  padding-left: 18px;
+}
+
+/* Expressive Literary Serif Titles inside Windows */
+.section-banner-heading,
+.editorial-title,
+.book-title,
+.ticket-title,
+.poem-title,
+.quote-text,
+.rolodex-title,
+.metro-station-title,
+.music-album-title {
+  font-family: 'Newsreader', Georgia, serif !important;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+/* Taskbar — Classic 90s Utility Strip */
+.task {
+  background: var(--chrome);
+  color: var(--chrome-ink);
+  border-top: 2px solid var(--ink);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.18);
+  font-family: VT323, monospace;
+  gap: 10px;
+}
+
+.task a,
+.taskbar-tool-btn,
+.theme-toggle {
+  color: var(--chrome-ink);
+}
+
+.taskbar-tool-btn {
+  background: transparent;
+  border: 1px solid var(--card-border);
+  box-shadow: none;
+  font-family: VT323, monospace;
+  font-size: 16px;
+  padding: 2px 8px;
+  min-height: 30px;
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.taskbar-tool-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* --------------------------------------------------------------------------
+   2. Anti-AI-Dashboard Zine Colophons & Minimal Filters
+   -------------------------------------------------------------------------- */
+.section-header-banner {
+  background: transparent !important;
+  border: none !important;
+  border-left: none !important;
+  border-bottom: 1px solid var(--card-border) !important;
+  box-shadow: none !important;
+  padding: 4px 0 20px 0 !important;
+  margin-bottom: 24px !important;
+  gap: 16px;
+}
+
+.section-banner-heading {
+  font-size: 30px;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.section-banner-sub {
+  font-family: 'Newsreader', Georgia, serif;
+  font-style: italic;
+  font-size: 15.5px;
+  color: var(--ink);
+  opacity: 0.72;
+  margin-top: 6px;
+}
+
+/* Quiet Typewriter Inline Annotations (No Boxy Stat Squares) */
+.section-stat-badges {
+  gap: 14px;
+  align-items: baseline;
+}
+
+.stat-badge {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  flex-direction: row !important;
+  align-items: baseline !important;
+  gap: 5px;
+}
+
+.stat-badge:not(:last-child)::after {
+  content: "·";
+  margin-left: 9px;
+  opacity: 0.4;
+}
+
+.stat-num {
+  font-family: 'Courier Prime', monospace !important;
+  font-size: 14px !important;
+  color: var(--accent) !important;
+}
+
+.stat-lbl {
+  font-family: 'Courier Prime', monospace !important;
+  font-size: 12px !important;
+  letter-spacing: 0.6px;
+  text-transform: lowercase;
+  opacity: 0.68;
+}
+
+/* Minimal Hairline Filter Bar */
+.section-filter-bar,
+.movie-filter-bar {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px dashed var(--card-border) !important;
+  box-shadow: none !important;
+  padding: 0 0 14px 0 !important;
+  margin-bottom: 28px !important;
+  gap: 12px;
+}
+
+.filter-label {
+  font-family: 'Courier Prime', monospace;
+  font-size: 12px;
+  letter-spacing: 1px;
+  opacity: 0.55;
+  margin-right: 4px;
+}
+
+.filter-btn {
+  background: transparent !important;
+  color: var(--ink);
+  border: 1px solid transparent !important;
+  border-bottom: 2px solid transparent !important;
+  box-shadow: none !important;
+  font-family: 'Courier Prime', monospace;
+  font-size: 13px;
+  padding: 4px 8px;
+  min-height: 32px;
+  opacity: 0.72;
+  border-radius: 0;
+}
+
+.filter-btn:hover {
+  background: transparent !important;
+  color: var(--accent) !important;
+  opacity: 1;
+}
+
+.filter-btn.active {
+  background: transparent !important;
+  color: var(--ink) !important;
+  border-bottom: 2px solid var(--neon-rose) !important;
+  opacity: 1;
+  font-weight: bold;
+}
+
+.section-search-input,
+.section-sort-select,
+.movie-sort-select {
+  border-radius: 0;
+  border: 1px solid var(--card-border);
+  background: var(--input-bg);
+  font-family: 'Courier Prime', monospace;
+  font-size: 13px;
+  padding: 6px 10px;
+}
+
+.spotlight-trigger-btn {
+  background: transparent !important;
+  color: var(--accent) !important;
+  border: 1px solid var(--accent) !important;
+  box-shadow: none !important;
+  font-size: 12px !important;
+  padding: 4px 10px !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. Airy Zine Spacing & Filmstrip / Torn Paper Tactile Craft
+   -------------------------------------------------------------------------- */
+.movie-tickets-container,
+.book-cards-container,
+.music-records-container,
+.game-cartridges-container,
+.letters-list,
+.editorial-feed,
+.archive-cards-flow,
+.rolodex-list,
+.quotes-masonry {
+  gap: 30px !important;
+  padding: 8px 0 18px !important;
+}
+
+.projects-workbench-grid,
+.sticky-thoughts-masonry,
+.id-badges-grid {
+  gap: 26px !important;
+  padding: 12px 0 18px !important;
+}
+
+/* Hand-taped photo / cover edges */
+.airmail-small-photo::before,
+.book-cover-frame::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-3deg);
+  width: 44px;
+  height: 14px;
+  background: rgba(224, 164, 88, 0.45);
+  border-left: 1px dashed rgba(0, 0, 0, 0.15);
+  border-right: 1px dashed rgba(0, 0, 0, 0.15);
+  z-index: 4;
+  pointer-events: none;
+}
+
+.book-cover-frame {
+  position: relative;
+  overflow: visible !important;
+}
+
+/* Subtle Filmstrip Sprocket Aesthetic on Movie Tickets */
+.movie-ticket {
+  border-radius: 1px !important;
+  border-top: 3px dashed var(--card-border);
+  border-bottom: 3px dashed var(--card-border);
+}
+
+/* Archive category pills as understated zine tabs */
+.archive-cat-pill,
+.recipient-chip,
+.admin-cat-tab {
+  border-radius: 0;
+  font-family: 'Courier Prime', monospace;
+  font-size: 13px;
+  box-shadow: none;
+  border: 1px solid var(--card-border);
+}
+
+.archive-cat-pill.active,
+.recipient-chip.active,
+.admin-cat-tab.active {
+  background: var(--rose);
+  border-color: var(--neon-rose);
+}
+
+/* --------------------------------------------------------------------------
+   4. Midnight Dark-Mode Card Contrast Fixes (Zero White-on-White Glitches)
+   -------------------------------------------------------------------------- */
+.book-library-card {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--card-border);
+  border-left: 4px solid var(--accent);
+  box-shadow: 4px 4px var(--shadow);
+  padding: 22px;
+}
+
+.book-title {
+  color: var(--ink);
+  font-size: 24px;
+}
+
+.book-author {
+  color: var(--ink);
+  opacity: 0.78;
+}
+
+.book-year,
+.book-log-date {
+  color: var(--ink);
+  opacity: 0.6;
+}
+
+.book-score-label,
+.library-dewey {
+  background: var(--input-bg);
+  color: var(--accent);
+  border: 1px solid var(--card-border);
+}
+
+[data-theme="dark"] .book-status-pill.status-finished {
+  background: rgba(88, 117, 104, 0.25);
+  color: #a9d1bd;
+}
+
+[data-theme="dark"] .book-status-pill.status-reading {
+  background: rgba(200, 138, 75, 0.2);
+  color: #e8b87d;
+}
+
+[data-theme="dark"] .book-status-pill.status-tbr {
+  background: rgba(143, 63, 62, 0.25);
+  color: #e2a2a0;
+}
+
+/* Timeline Transit Tickets */
+.transit-ticket {
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--card-border) !important;
+}
+
+.ticket-stub-edge {
+  background: var(--input-bg);
+  border-right: 1px dashed var(--card-border);
+}
+
+.ticket-barcode,
+.ticket-pass-id,
+.ticket-date-pill {
+  background: transparent;
+  color: var(--ink);
+  opacity: 0.75;
+}
+
+.ticket-header-strip {
+  border-bottom-color: var(--card-border);
+}
+
+.ticket-footer-strip {
+  border-top-color: var(--card-border);
+}
+
+/* Retro Game Cartridges in Dark Mode */
+[data-theme="dark"] .retro-game-cartridge {
+  background: #2c333a;
+  border-color: #46515c;
+}
+
+[data-theme="dark"] .cartridge-top-ridge {
+  background: #23292f;
+  border-bottom-color: #46515c;
+}
+
+[data-theme="dark"] .cartridge-shell {
+  background: #2e353d;
+}
+
+.cartridge-notes-pane {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--card-border);
+}
+
+.cartridge-footer-seal {
+  color: var(--ink);
+  opacity: 0.55;
+}
+
+/* Airmail Letters Dark Mood Adaptation */
+[data-theme="dark"] .airmail-letter {
+  background-color: #161b20;
+  background-image: repeating-linear-gradient(
+    135deg,
+    #783130 0 10px,
+    transparent 10px 14px,
+    #2e4e5e 14px 24px,
+    transparent 24px 28px
+  );
+}
+
+[data-theme="dark"] .airmail-small-photo {
+  background: #252c33;
+  border-color: #3f4a54;
+}
+
+[data-theme="dark"] .airmail-small-photo img {
+  border-color: #3f4a54;
+}
+
+[data-theme="dark"] .photo-caption {
+  color: #b7b0a2;
+}
+
+@media (max-width: 640px) {
+  .desk {
+    padding: 16px 12px 76px;
+  }
+  .body {
+    padding: 18px 16px;
+  }
+  .section-banner-heading {
+    font-size: 24px;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   5. Bug Fixes: Sticky Lavender Tint + Poem Font Switcher Rules
+   -------------------------------------------------------------------------- */
+.sticky-lavender {
+  background: #efe7f5;
+  color: #242126;
+}
+
+[data-theme="dark"] .sticky-lavender {
+  background: #2f2a38;
+  color: #e8e0d2;
+}
+
+.font-serif .poem-body,
+.font-serif .poem-verses,
+.poem-verses.font-serif {
+  font-family: 'Newsreader', Georgia, serif !important;
+  font-size: 18px !important;
+  line-height: 1.8 !important;
+  letter-spacing: 0 !important;
+}
+
+.font-typewriter .poem-body,
+.font-typewriter .poem-verses,
+.poem-verses.font-typewriter {
+  font-family: 'Courier Prime', 'Courier New', monospace !important;
+  font-size: 15.5px !important;
+  line-height: 28px !important;
+}
+
+
+/* --------------------------------------------------------------------------
+   6. Final Contrast & Readability Sweep (Wong Kar-wai Midnight Dark Mode)
+   -------------------------------------------------------------------------- */
+.music-artist-name {
+  color: var(--ink);
+  opacity: 0.78;
+}
+
+.music-log-date {
+  color: var(--ink);
+  opacity: 0.58;
+}
+
+.cartridge-expand-btn {
+  color: var(--neon-sky);
+}
+
+[data-theme="dark"] .match-found {
+  color: #9ad0b5;
+}
+
+[data-theme="dark"] .no-match-found {
+  color: #e59896;
+}
+
+[data-theme="dark"] .done-stamp {
+  color: #9ad0b5;
+  background: rgba(88, 117, 104, 0.25);
+}
+
+[data-theme="dark"] .pending-stamp {
+  color: #e2a2a0;
+  background: rgba(143, 63, 62, 0.25);
+}
+
+[data-theme="dark"] .library-stamp-circle,
+[data-theme="dark"] .book-expand-btn {
+  color: #e28684;
+  border-color: #e28684;
 }

@@ -1,36 +1,36 @@
 import { useState, useEffect, useCallback } from 'react';
 import { isMuted, setMuted } from '../utils/sound';
 
-const WALLPAPER_KEY = 'paradiso-wallpaper';
-const CRT_KEY = 'paradiso-crt-mode';
+const WALLPAPER_KEY = 'paradiso-wallpaper-v2';
+const CRT_KEY = 'paradiso-crt-mode-v2';
 
 export const WALLPAPERS = [
-  { id: 'sunset', name: 'Vaporwave Sunset', color: 'linear-gradient(160deg, #8f8aa6, #a9bfc4)' },
-  { id: 'teal', name: 'Windows 95 Teal', color: '#008080' },
-  { id: 'cyberpunk', name: 'Midnight Cyberpunk', color: 'linear-gradient(180deg, #120e24 0%, #1c1438 100%)' },
-  { id: 'parchment', name: 'Cream Parchment', color: '#efe7dc' },
-  { id: 'sakura', name: 'Tokyo Sakura', color: 'linear-gradient(135deg, #fce4ec 0%, #e1bee7 100%)' },
-  { id: 'matrix', name: 'Game Boy / Matrix', color: '#0f380f' },
-  { id: 'synthwave', name: '80s Synthwave Grid', color: '#190e2e' },
-  { id: 'macos', name: 'Classic Mac OS', color: '#d4d0c8' },
+  { id: 'midnight', name: 'Wong Kar-wai Midnight', color: 'linear-gradient(160deg, #11161b, #1d262b)' },
+  { id: 'teal', name: 'Windows 95 Teal', color: '#006e6e' },
+  { id: 'rainydusk', name: 'Rainy Neon Dusk', color: 'linear-gradient(160deg, #252b34, #3b3038)' },
+  { id: 'parchment', name: 'Aged Zine Paper', color: '#ebe4d5' },
+  { id: 'sakura', name: 'Tokyo Rain Sakura', color: 'linear-gradient(135deg, #2b2029 0%, #3d2c3a 100%)' },
+  { id: 'matrix', name: 'Phosphor CRT', color: '#0f2814' },
+  { id: 'synthwave', name: 'Crimson Horizon', color: '#1a1118' },
+  { id: 'macos', name: 'Classic System 7', color: '#c8c4bc' },
 ];
 
-export const CRT_MODES = ['retro', 'subtle', 'off'];
+export const CRT_MODES = ['subtle', 'retro', 'off'];
 
 export function useDesktopTheme() {
   const [wallpaper, setWallpaper] = useState(() => {
     try {
-      return localStorage.getItem(WALLPAPER_KEY) || 'sunset';
+      return localStorage.getItem(WALLPAPER_KEY) || 'midnight';
     } catch {
-      return 'sunset';
+      return 'midnight';
     }
   });
 
   const [crtMode, setCrtMode] = useState(() => {
     try {
-      return localStorage.getItem(CRT_KEY) || 'retro';
+      return localStorage.getItem(CRT_KEY) || 'subtle';
     } catch {
-      return 'retro';
+      return 'subtle';
     }
   });
 
@@ -72,9 +72,18 @@ export function useDesktopTheme() {
     });
   }, []);
 
+  const cycleWallpaper = useCallback(() => {
+    setWallpaper(prev => {
+      const idx = WALLPAPERS.findIndex(w => w.id === prev);
+      const nextIdx = idx === -1 ? 0 : (idx + 1) % WALLPAPERS.length;
+      return WALLPAPERS[nextIdx].id;
+    });
+  }, []);
+
   return {
     wallpaper,
     setWallpaper,
+    cycleWallpaper,
     crtMode,
     cycleCrt,
     muted,

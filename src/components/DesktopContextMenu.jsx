@@ -25,9 +25,10 @@ export default function DesktopContextMenu({
       }
       e.preventDefault();
       playBeep();
-      const x = Math.min(window.innerWidth - 190, e.clientX);
-      const y = Math.min(window.innerHeight - 220, e.clientY);
-      setPos({ x, y });
+      const x = Math.min(window.innerWidth - 200, Math.max(8, e.clientX));
+      const y = Math.min(window.innerHeight - 240, Math.max(8, e.clientY));
+      const openSubmenuLeft = x + 370 > window.innerWidth;
+      setPos({ x, y, openSubmenuLeft });
       setShowWallpapers(false);
     };
 
@@ -66,7 +67,14 @@ export default function DesktopContextMenu({
           <span className="context-arrow">▶</span>
 
           {showWallpapers && (
-            <div className="win context-submenu">
+            <div
+              className="win context-submenu"
+              style={
+                pos.openSubmenuLeft
+                  ? { left: 'auto', right: '100%' }
+                  : undefined
+              }
+            >
               {WALLPAPERS.map((wp) => (
                 <div
                   key={wp.id}

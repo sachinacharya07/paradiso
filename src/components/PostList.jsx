@@ -172,249 +172,82 @@ export default function PostList({ t, admin = false, onEdit }) {
   // Filter drafts: public visitors only see published items (draft !== true)
   const visibleRows = admin ? rows : rows.filter(r => !r.draft);
 
-  // 1. Scrapbook: Draggable Collage View
-  if (t === 'scrap') {
-    return <Scrapbook items={visibleRows.filter(r => r.image)} />;
-  }
+  // Route every section type to its dedicated view
+  const renderSection = () => {
+    if (t === 'scrap') {
+      return <Scrapbook items={visibleRows.filter(r => r.image)} />;
+    }
 
-  // 2. Timeline: Horizontal Metro Subway Track View
-  if (t === 'timeline') {
-    return (
-      <MetroTimeline
-        items={visibleRows}
-        admin={admin}
-        onEdit={onEdit}
-        reload={handleReload}
-      />
-    );
-  }
+    const sectionProps = {
+      items: visibleRows,
+      admin,
+      onEdit,
+      reload: handleReload,
+    };
 
-  // 3. Movies: Filterable & Sortable Cinema Ticket Section
-  if (t === 'review') {
-    return (
-      <MovieSection
-        items={visibleRows}
-        admin={admin}
-        onEdit={onEdit}
-        reload={handleReload}
-      />
-    );
-  }
+    switch (t) {
+      case 'timeline':
+        return <MetroTimeline {...sectionProps} />;
+      case 'review':
+        return <MovieSection {...sectionProps} />;
+      case 'book':
+        return <BookSection {...sectionProps} />;
+      case 'music':
+        return <MusicSection {...sectionProps} />;
+      case 'game':
+        return <GameSection {...sectionProps} />;
+      case 'bucket':
+        return <BucketSection {...sectionProps} />;
+      case 'poem':
+        return <PoemSection {...sectionProps} />;
+      case 'thought':
+        return <ThoughtSection {...sectionProps} />;
+      case 'letter':
+        return <LetterSection {...sectionProps} />;
+      case 'find':
+        return <FindSection {...sectionProps} />;
+      case 'quote':
+        return <QuoteSection {...sectionProps} />;
+      case 'project':
+        return <ProjectSection {...sectionProps} />;
+      case 'fact':
+        return <FactSection {...sectionProps} />;
+      case 'post':
+      case 'essay':
+      case 'creative':
+      case 'interest':
+        return <EditorialSection t={t} {...sectionProps} />;
+      case 'archive':
+        return <ArchiveSection {...sectionProps} />;
+      default:
+        if (!visibleRows.length) {
+          return <p className="empty-state">nothing here yet.</p>;
+        }
+        return (
+          <div className="thematic-section-wrap editorial-feed">
+            {visibleRows.map((r, i) => (
+              <ThematicCard
+                key={r.id}
+                r={r}
+                admin={admin}
+                onEdit={onEdit}
+                reload={handleReload}
+                index={i}
+              />
+            ))}
+          </div>
+        );
+    }
+  };
 
-  // 4. Books: Library Checkout Card Catalog Section
-  if (t === 'book') {
-    return (
-      <BookSection
-        items={visibleRows}
-        admin={admin}
-        onEdit={onEdit}
-        reload={handleReload}
-      />
-    );
-  }
-
-  // 5. Music: Vinyl Records & Mixtapes Crate Section
-  if (t === 'music') {
-    return (
-      <MusicSection
-        items={visibleRows}
-        admin={admin}
-        onEdit={onEdit}
-        reload={handleReload}
-      />
-    );
-  }
-
-  // 6. Games: Retro Arcade & Cartridge Shelf Section
-  if (t === 'game') {
-    return (
-      <GameSection
-        items={visibleRows}
-        admin={admin}
-        onEdit={onEdit}
-        reload={handleReload}
-      />
-    );
-  }
-
-  // 7. Bucket: Life Ledger & Bucket List Section
-  if (t === 'bucket') {
-    return (
-      <BucketSection
-        items={visibleRows}
-        admin={admin}
-        onEdit={onEdit}
-        reload={handleReload}
-      />
-    );
-  }
-
-  // 8. Poems: Typewriter Anthology Desk Section
-  if (t === 'poem') {
-    return (
-      <PoemSection
-        items={visibleRows}
-        admin={admin}
-        onEdit={onEdit}
-        reload={handleReload}
-      />
-    );
-  }
-
-  // 9. Thoughts: Corkboard & Sticky Notes Section
-  if (t === 'thought') {
-    return (
-      <ThoughtSection
-        items={visibleRows}
-        admin={admin}
-        onEdit={onEdit}
-        reload={handleReload}
-      />
-    );
-  }
-
-  // 10. Letters: Postal Bureau & Airmail Dispatches (Search by Name)
-  if (t === 'letter') {
-    return (
-      <LetterSection
-        items={visibleRows}
-        admin={admin}
-        onEdit={onEdit}
-        reload={handleReload}
-      />
-    );
-  }
-
-  // 11. Finds: Rolodex Discovery Index
-  if (t === 'find') {
-    return (
-      <>
-        <FindSection
-          items={visibleRows}
-          admin={admin}
-          onEdit={onEdit}
-          reload={handleReload}
-        />
-        {hasMore && (
-          <button className="load-more-btn" onClick={() => load(true)}>
-            load more
-          </button>
-        )}
-      </>
-    );
-  }
-
-  // 12. Quotes: Typographic Quote Hall & Spotlight
-  if (t === 'quote') {
-    return (
-      <>
-        <QuoteSection
-          items={visibleRows}
-          admin={admin}
-          onEdit={onEdit}
-          reload={handleReload}
-        />
-        {hasMore && (
-          <button className="load-more-btn" onClick={() => load(true)}>
-            load more
-          </button>
-        )}
-      </>
-    );
-  }
-
-  // 13. Projects: Engineering Workbench
-  if (t === 'project') {
-    return (
-      <>
-        <ProjectSection
-          items={visibleRows}
-          admin={admin}
-          onEdit={onEdit}
-          reload={handleReload}
-        />
-        {hasMore && (
-          <button className="load-more-btn" onClick={() => load(true)}>
-            load more
-          </button>
-        )}
-      </>
-    );
-  }
-
-  // 14. About Me Facts: Personal Identity Dossier
-  if (t === 'fact') {
-    return (
-      <>
-        <FactSection
-          items={visibleRows}
-          admin={admin}
-          onEdit={onEdit}
-          reload={handleReload}
-        />
-        {hasMore && (
-          <button className="load-more-btn" onClick={() => load(true)}>
-            load more
-          </button>
-        )}
-      </>
-    );
-  }
-
-  // 15. Editorial Sections (Updates, Essays, Creative, Interests)
-  if (['post', 'essay', 'creative', 'interest'].includes(t)) {
-    return (
-      <>
-        <EditorialSection
-          t={t}
-          items={visibleRows}
-          admin={admin}
-          onEdit={onEdit}
-          reload={handleReload}
-        />
-        {hasMore && (
-          <button className="load-more-btn" onClick={() => load(true)}>
-            load more
-          </button>
-        )}
-      </>
-    );
-  }
-
-  // 16. Archive: Dedicated Master Archive Explorer
-  if (t === 'archive') {
-    return (
-      <ArchiveSection
-        items={visibleRows}
-        admin={admin}
-        onEdit={onEdit}
-        reload={handleReload}
-      />
-    );
-  }
-
-  if (!visibleRows.length) {
-    return <p className="empty-state">nothing here yet.</p>;
-  }
-
-  // Fallback for any custom unknown types
   return (
-    <div className="thematic-section-wrap editorial-feed">
-      {visibleRows.map((r, i) => (
-        <ThematicCard
-          key={r.id}
-          r={r}
-          admin={admin}
-          onEdit={onEdit}
-          reload={handleReload}
-          index={i}
-        />
-      ))}
+    <>
+      {renderSection()}
       {hasMore && (
         <button className="load-more-btn" onClick={() => load(true)}>
           load more
         </button>
       )}
-    </div>
+    </>
   );
 }

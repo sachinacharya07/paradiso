@@ -9,9 +9,12 @@ import {
 } from 'firebase/firestore';
 import { SEC, readingTime } from '../constants';
 import { useToast } from './Toast';
-import { playFloppySave, playTypewriterClick, playBeep, playPaperTear, playCassetteClick } from '../utils/sound';
+import { playFloppySave, playTypewriterClick, playBeep, playPaperTear } from '../utils/sound';
 import { ThematicCard } from './PostList';
 import SectionIcon from './SectionIcon';
+import { parseBookMeta } from './sections/BookCard';
+import { parseMusicMeta } from './sections/MusicRecord';
+import { parseGameMeta } from './sections/GameCartridge';
 
 const DRAFT_KEY = 'paradiso-editor-draft';
 
@@ -164,6 +167,13 @@ const SECTION_THEMES = {
     bodyPlaceholder: 'Why do you love this? Books, inspirations, and notes...',
     accent: 'var(--rose)',
   },
+  scrap: {
+    banner: '▣ POLAROID SCRAPBOOK · COLLAGE BOARD',
+    desc: 'Pin an analog snapshot or visual fragment to the draggable collage board.',
+    titlePlaceholder: 'Photo Caption / Memory Title',
+    bodyPlaceholder: 'Optional background story or location notes...',
+    accent: 'var(--accent)',
+  },
 };
 
 /**
@@ -188,6 +198,20 @@ export default function Editor({ init, done }) {
     );
   });
 
+  // Parse existing metadata safely when editing
+  const initBookMeta = useMemo(
+    () => (init?.type === 'book' ? parseBookMeta(init.extra) : null),
+    [init]
+  );
+  const initMusicMeta = useMemo(
+    () => (init?.type === 'music' ? parseMusicMeta(init.extra) : null),
+    [init]
+  );
+  const initGameMeta = useMemo(
+    () => (init?.type === 'game' ? parseGameMeta(init.extra) : null),
+    [init]
+  );
+
   // 1. Movie states
   const [movieScore, setMovieScore] = useState(() => {
     if (init?.type === 'review' && init.extra) {
@@ -205,53 +229,43 @@ export default function Editor({ init, done }) {
     }
     return new Date().getFullYear().toString();
   });
-  const [movieFormat, setMovieFormat] = useState('Cinema');
+  const [movieFormat, setMovieFormat] = useState(() => {
+    if (init?.type === 'review' && init.extra) {
+      const parts = String(init.extra).split('·').map(p => p.trim());
+      const fmt = parts.find(
+        p => p && !/(\d+(?:\.\d+)?)\s*\/\s*(\d+)/.test(p) && !/^\d{4}$/.test(p)
+      );
+      if (fmt) return fmt;
+      return '';
+    }
+    return 'Cinema';
+  });
 
   // 2. Book states
-  const [bookAuthor, setBookAuthor] = useState(() => {
-    if (init?.type === 'book' && init.extra) {
-      return init.extra.split('·')[0]?.trim() || '';
-    }
-    return '';
-  });
-  const [bookRating, setBookRating] = useState('5/5');
-  const [bookStatus, setBookStatus] = useState('Finished');
-  const [bookYear, setBookYear] = useState(() => {
-    if (init?.type === 'book' && init.extra) {
-      const match = String(init.extra).match(/\b(19\d\d|20\d\d)\b/);
-      if (match) return match[1];
-    }
-    return '';
-  });
+  const [bookAuthor, setBookAuthor] = useState(() =>
+    initBookMeta && initBookMeta.author !== 'Unknown Author' ? initBookMeta.author : ''
+  );
+  const [bookRating, setBookRating] = useState(() => initBookMeta?.rating || '5/5');
+  const [bookStatus, setBookStatus] = useState(() => initBookMeta?.status || 'Finished');
+  const [bookYear, setBookYear] = useState(() => initBookMeta?.year || '');
 
   // 3. Music states
-  const [musicArtist, setMusicArtist] = useState(() => {
-    if (init?.type === 'music' && init.extra) {
-      return init.extra.split('·')[0]?.trim() || '';
-    }
-    return '';
-  });
-  const [musicGenre, setMusicGenre] = useState('City Pop');
-  const [musicYear, setMusicYear] = useState(() => {
-    if (init?.type === 'music' && init.extra) {
-      const match = String(init.extra).match(/\b(19\d\d|20\d\d)\b/);
-      if (match) return match[1];
-    }
-    return '1982';
-  });
-  const [musicFavTrack, setMusicFavTrack] = useState('');
+  const [musicArtist, setMusicArtist] = useState(() =>
+    initMusicMeta && initMusicMeta.artist !== 'Unknown Artist' ? initMusicMeta.artist : ''
+  );
+  const [musicGenre, setMusicGenre] = useState(() =>
+    initMusicMeta && initMusicMeta.genre && initMusicMeta.genre !== 'Soundtrack'
+      ? initMusicMeta.genre
+      : 'City Pop'
+  );
+  const [musicYear, setMusicYear] = useState(() => initMusicMeta?.year || '1982');
+  const [musicFavTrack, setMusicFavTrack] = useState(() => initMusicMeta?.favTrack || '');
 
   // 4. Game states
-  const [gamePlatform, setGamePlatform] = useState('SNES');
-  const [gameScore, setGameScore] = useState('9.5/10');
-  const [gameStatus, setGameStatus] = useState('Beaten');
-  const [gameYear, setGameYear] = useState(() => {
-    if (init?.type === 'game' && init.extra) {
-      const match = String(init.extra).match(/\b(19\d\d|20\d\d)\b/);
-      if (match) return match[1];
-    }
-    return '1995';
-  });
+  const [gamePlatform, setGamePlatform] = useState(() => initGameMeta?.platform || 'SNES');
+  const [gameScore, setGameScore] = useState(() => initGameMeta?.score || '9.5/10');
+  const [gameStatus, setGameStatus] = useState(() => initGameMeta?.status || 'Beaten');
+  const [gameYear, setGameYear] = useState(() => initGameMeta?.year || '1995');
 
   // 5. Bucket states
   const [bucketDone, setBucketDone] = useState(() => {
@@ -363,8 +377,16 @@ export default function Editor({ init, done }) {
 
   const validate = () => {
     const newErrors = {};
-    if (!f.title.trim() && f.type !== 'poem') newErrors.title = 'Title is required';
-    if (!f.body.trim()) newErrors.body = 'Content is required';
+    if (!f.title.trim() && f.type !== 'poem' && f.type !== 'scrap') {
+      newErrors.title = 'Title is required';
+    }
+    if (f.type === 'scrap') {
+      if (!f.image?.trim() && !f.body.trim()) {
+        newErrors.body = 'Attach an image or write a note for the scrapbook';
+      }
+    } else if (!f.body.trim()) {
+      newErrors.body = 'Content is required';
+    }
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
@@ -476,7 +498,12 @@ export default function Editor({ init, done }) {
             className={`writer-tab-btn ${f.type === k ? 'active' : ''}`}
             onClick={() => {
               playBeep();
-              setF((prev) => ({ ...prev, type: k }));
+              const structuredTypes = new Set(['review', 'book', 'music', 'game', 'bucket', 'thought', 'find', 'project']);
+              setF((prev) => ({
+                ...prev,
+                type: k,
+                extra: structuredTypes.has(prev.type) && !structuredTypes.has(k) ? '' : prev.extra,
+              }));
             }}
           >
             <SectionIcon type={k} fallback={icon} size={15} />
@@ -540,6 +567,9 @@ export default function Editor({ init, done }) {
                     <option value="2.5/5">★★½☆☆ 2.5 / 5 (Average)</option>
                     <option value="2/5">★★☆☆☆ 2.0 / 5 (Mediocre)</option>
                     <option value="1/5">★☆☆☆☆ 1.0 / 5 (Poor)</option>
+                    {!['5/5', '4.5/5', '4/5', '3.5/5', '3/5', '2.5/5', '2/5', '1/5'].includes(movieScore) && (
+                      <option value={movieScore}>{movieScore} (Saved)</option>
+                    )}
                   </select>
                 </div>
 
@@ -607,6 +637,9 @@ export default function Editor({ init, done }) {
                     <option value="3.5/5">★★★½☆ 3.5/5</option>
                     <option value="3/5">★★★☆☆ 3/5</option>
                     <option value="2/5">★★☆☆☆ 2/5</option>
+                    {!['5/5', '4.5/5', '4/5', '3.5/5', '3/5', '2/5'].includes(bookRating) && (
+                      <option value={bookRating}>{bookRating}</option>
+                    )}
                   </select>
                 </div>
 
@@ -653,6 +686,9 @@ export default function Editor({ init, done }) {
                     <option value="Electronic">Electronic</option>
                     <option value="Post-Punk">Post-Punk</option>
                     <option value="Hip Hop">Hip Hop</option>
+                    {!['City Pop', 'Ambient', 'Synthwave', 'Lo-Fi Jazz', 'Soundtrack', 'Electronic', 'Post-Punk', 'Hip Hop'].includes(musicGenre) && (
+                      <option value={musicGenre}>{musicGenre}</option>
+                    )}
                   </select>
                 </div>
 
@@ -700,6 +736,9 @@ export default function Editor({ init, done }) {
                     <option value="Arcade">Arcade</option>
                     <option value="GBA">Game Boy Advance</option>
                     <option value="Dreamcast">Dreamcast</option>
+                    {!['SNES', 'Game Boy', 'PlayStation', 'Genesis', 'N64', 'PC-DOS', 'Arcade', 'GBA', 'Dreamcast'].includes(gamePlatform) && (
+                      <option value={gamePlatform}>{gamePlatform}</option>
+                    )}
                   </select>
                 </div>
 
@@ -729,6 +768,9 @@ export default function Editor({ init, done }) {
                     <option value="8.5/10">8.5 / 10 (Great)</option>
                     <option value="8.0/10">8.0 / 10 (Very Good)</option>
                     <option value="7.0/10">7.0 / 10 (Good)</option>
+                    {!['10/10', '9.5/10', '9.0/10', '8.5/10', '8.0/10', '7.0/10'].includes(gameScore) && (
+                      <option value={gameScore}>{gameScore}</option>
+                    )}
                   </select>
                 </div>
 

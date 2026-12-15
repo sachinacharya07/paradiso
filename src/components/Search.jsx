@@ -8,7 +8,7 @@ import Loader from './Loader';
  * Search component — filters entries by title/body across all sections.
  * Features: debounced input, inline results, keyboard shortcut (/ to focus).
  */
-export default function Search({ onNavigate }) {
+export default function Search({ admin = false, onNavigate }) {
   const [queryStr, setQueryStr] = useState('');
   const [results, setResults] = useState([]);
   const [allEntries, setAllEntries] = useState(null);
@@ -45,8 +45,9 @@ export default function Search({ onNavigate }) {
       const q = queryStr.toLowerCase();
       const filtered = entries.filter(
         e =>
-          (e.title || '').toLowerCase().includes(q) ||
-          (e.body || '').toLowerCase().includes(q)
+          (admin || !e.draft) &&
+          ((e.title || '').toLowerCase().includes(q) ||
+            (e.body || '').toLowerCase().includes(q))
       );
       filtered.sort((a, b) => (b.date?.seconds || 0) - (a.date?.seconds || 0));
       setResults(filtered.slice(0, 20));
@@ -55,7 +56,7 @@ export default function Search({ onNavigate }) {
     return () => {
       if (debounceRef.current) clearTimeout(debounceRef.current);
     };
-  }, [queryStr, loadAll]);
+  }, [queryStr, loadAll, admin]);
 
   // Keyboard shortcut: / to focus search
   useEffect(() => {
