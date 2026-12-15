@@ -40,6 +40,11 @@ import PoemSection from './sections/PoemSection';
 import ThoughtSection from './sections/ThoughtSection';
 import ArchiveSection from './sections/ArchiveSection';
 import LetterSection from './sections/LetterSection';
+import FindSection from './sections/FindSection';
+import QuoteSection from './sections/QuoteSection';
+import ProjectSection from './sections/ProjectSection';
+import FactSection from './sections/FactSection';
+import EditorialSection from './sections/EditorialSection';
 
 /**
  * Render an entry using its tailored thematic component
@@ -280,7 +285,103 @@ export default function PostList({ t, admin = false, onEdit }) {
     );
   }
 
-  // 11. Archive: Dedicated Master Archive Explorer
+  // 11. Finds: Rolodex Discovery Index
+  if (t === 'find') {
+    return (
+      <>
+        <FindSection
+          items={visibleRows}
+          admin={admin}
+          onEdit={onEdit}
+          reload={handleReload}
+        />
+        {hasMore && (
+          <button className="load-more-btn" onClick={() => load(true)}>
+            load more
+          </button>
+        )}
+      </>
+    );
+  }
+
+  // 12. Quotes: Typographic Quote Hall & Spotlight
+  if (t === 'quote') {
+    return (
+      <>
+        <QuoteSection
+          items={visibleRows}
+          admin={admin}
+          onEdit={onEdit}
+          reload={handleReload}
+        />
+        {hasMore && (
+          <button className="load-more-btn" onClick={() => load(true)}>
+            load more
+          </button>
+        )}
+      </>
+    );
+  }
+
+  // 13. Projects: Engineering Workbench
+  if (t === 'project') {
+    return (
+      <>
+        <ProjectSection
+          items={visibleRows}
+          admin={admin}
+          onEdit={onEdit}
+          reload={handleReload}
+        />
+        {hasMore && (
+          <button className="load-more-btn" onClick={() => load(true)}>
+            load more
+          </button>
+        )}
+      </>
+    );
+  }
+
+  // 14. About Me Facts: Personal Identity Dossier
+  if (t === 'fact') {
+    return (
+      <>
+        <FactSection
+          items={visibleRows}
+          admin={admin}
+          onEdit={onEdit}
+          reload={handleReload}
+        />
+        {hasMore && (
+          <button className="load-more-btn" onClick={() => load(true)}>
+            load more
+          </button>
+        )}
+      </>
+    );
+  }
+
+  // 15. Editorial Sections (Updates, Essays, Creative, Interests)
+  if (['post', 'essay', 'creative', 'interest'].includes(t)) {
+    return (
+      <>
+        <EditorialSection
+          t={t}
+          items={visibleRows}
+          admin={admin}
+          onEdit={onEdit}
+          reload={handleReload}
+        />
+        {hasMore && (
+          <button className="load-more-btn" onClick={() => load(true)}>
+            load more
+          </button>
+        )}
+      </>
+    );
+  }
+
+  // 16. Archive: Dedicated Master Archive Explorer
   if (t === 'archive') {
     return (
       <ArchiveSection
@@ -296,20 +397,9 @@ export default function PostList({ t, admin = false, onEdit }) {
     return <p className="empty-state">nothing here yet.</p>;
   }
 
-  // Fallback for remaining sections (find, quote, project, fact, post, essay, creative, interest)
-  const containerClass =
-    t === 'find'
-      ? 'rolodex-list'
-      : t === 'quote'
-        ? 'quotes-masonry'
-        : t === 'project'
-          ? 'projects-workbench-grid'
-          : t === 'fact'
-            ? 'id-badges-grid'
-            : 'editorial-feed';
-
+  // Fallback for any custom unknown types
   return (
-    <div className={`thematic-section-wrap ${containerClass}`}>
+    <div className="thematic-section-wrap editorial-feed">
       {visibleRows.map((r, i) => (
         <ThematicCard
           key={r.id}

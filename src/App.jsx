@@ -442,7 +442,7 @@ export default function App() {
                   <div><b>Audio Engine:</b> Web Audio API Synthesizer</div>
                   <div><b>Active Wallpaper:</b> {wallpaper.toUpperCase()}</div>
                   <div><b>CRT Scanlines:</b> {crtMode.toUpperCase()}</div>
-                  <div><b>Total Sections:</b> 15 Bespoke Themes</div>
+                  <div><b>Total Sections:</b> {SEC.length} Bespoke Themes</div>
                 </div>
                 <p className="specs-tip">
                   💡 Tip: Right-click anywhere on the desktop to change wallpapers, toggle CRT modes, or mute sounds!

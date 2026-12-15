@@ -2434,6 +2434,55 @@ select:focus-visible {
   ) !important;
 }
 
+/* Light wallpaper contrast fixes (Parchment, Sakura, Classic Mac OS) */
+[data-wallpaper="parchment"] .home-view h1,
+[data-wallpaper="sakura"] .home-view h1,
+[data-wallpaper="macos"] .home-view h1 {
+  color: #2f2b38 !important;
+  text-shadow: 3px 3px var(--rose);
+}
+
+[data-wallpaper="parchment"] .home-view .by,
+[data-wallpaper="sakura"] .home-view .by,
+[data-wallpaper="macos"] .home-view .by {
+  color: #4a4356 !important;
+}
+
+[data-wallpaper="parchment"] .ico,
+[data-wallpaper="sakura"] .ico,
+[data-wallpaper="macos"] .ico {
+  color: #2f2b38 !important;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+[data-wallpaper="parchment"] .ico:hover,
+[data-wallpaper="sakura"] .ico:hover,
+[data-wallpaper="macos"] .ico:hover {
+  background: rgba(47, 43, 56, 0.08);
+}
+
+/* Matrix / Game Boy green wallpaper phosphor desktop accents */
+[data-wallpaper="matrix"] .home-view h1,
+[data-wallpaper="matrix"] .home-view .by,
+[data-wallpaper="matrix"] .ico {
+  color: #9bbc0f !important;
+}
+
+[data-wallpaper="matrix"] .home-view h1 {
+  text-shadow: 3px 3px #306230;
+}
+
+/* Synthwave desktop title accents */
+[data-wallpaper="synthwave"] .home-view h1 {
+  color: #ff71ce !important;
+  text-shadow: 3px 3px #01cdfe;
+}
+
+[data-wallpaper="synthwave"] .home-view .by,
+[data-wallpaper="synthwave"] .ico {
+  color: #b967ff !important;
+}
+
 /* --------------------------------------------------------------------------
    CRT Modes (Off, Subtle, Retro)
    -------------------------------------------------------------------------- */
@@ -5009,4 +5058,87 @@ select:focus-visible {
   font-size: 11px;
   color: #fff;
   font-weight: bold;
+}
+
+
+/* ==========================================================================
+   REMAINING SECTION BANNERS & SPOTLIGHT CONTROLS
+   ========================================================================== */
+.movie-banner {
+  border-left: 6px solid var(--neon-rose);
+}
+
+.find-banner {
+  border-left: 6px solid var(--sage);
+}
+
+.quote-banner {
+  border-left: 6px solid #d97706;
+}
+
+.project-banner {
+  border-left: 6px solid var(--neon-sky);
+}
+
+.fact-banner {
+  border-left: 6px solid var(--rose);
+}
+
+.post-banner {
+  border-left: 6px solid var(--ink);
+}
+
+.essay-banner {
+  border-left: 6px solid #6b4f5a;
+}
+
+.creative-banner {
+  border-left: 6px solid var(--neon-rose);
+}
+
+.interest-banner {
+  border-left: 6px solid #e0537c;
+}
+
+.badge-pill {
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  padding: 2px 8px;
+  font-family: VT323, monospace;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.spotlight-trigger-btn {
+  background: var(--neon-rose) !important;
+  color: #fff !important;
+  font-weight: bold;
+  padding: 6px 12px !important;
+  box-shadow: 2px 2px var(--shadow) !important;
+}
+
+.spotlight-trigger-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+.quote-spotlight-frame {
+  background: var(--input-bg);
+  border: 2px solid var(--neon-rose);
+  box-shadow: 4px 4px var(--shadow);
+  padding: 12px;
+  margin-bottom: 16px;
+}
+
+.spotlight-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: VT323, monospace;
+  font-size: 16px;
+  font-weight: bold;
+  color: var(--neon-rose);
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed var(--neon-rose);
 }
